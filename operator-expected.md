@@ -1,48 +1,55 @@
 # Operator-Expected — Bedirhan Demirel portfolio
 
-What **you** (the human operator, `aytek`) must do that the agent could not. The agent has
-**no sudo, no docker, no DNS access**, so everything in this file is blocked on you.
+**🟢 THE SITE IS LIVE: https://bedirhandemirel.beyondkaira.com** — HTTP 200, valid Let's Encrypt
+certificate (issued 2026-07-11, renews automatically), HTTP→HTTPS 308 redirect, security headers
+present, case-study pages and image optimization all working.
 
-Status of the build itself: **code complete, builds clean, running locally on `:3200`.**
-Nothing below is a bug — it is the privileged half of go-live.
+What remains below needs **`sudo`, which requires a password the agent does not have**. Everything
+else (DNS was set by you; the Caddy vhost was validated + reloaded by the agent via `sg docker`) is
+already done.
 
 ---
 
-## 1. 🔴 BLOCKER — DNS A record (nothing works until this exists)
+## 1. ✅ DONE — DNS A record
 
-`bedirhandemirel.beyondkaira.com` has **no A record** today (verified with `dig`; `yanki.beyondkaira.com`
-resolves to `161.97.172.146`, this name returns nothing, and there is no wildcard).
+`bedirhandemirel.beyondkaira.com → 161.97.172.146`, confirmed resolving on 8.8.8.8, 1.1.1.1 and
+locally.
 
-At the `beyondkaira.com` DNS provider, create:
+## 2. ✅ DONE — Caddy vhost published
 
-```
-bedirhandemirel.beyondkaira.com.   A   161.97.172.146
-```
+The block was appended to `~/repo/ams-pulse/deploy/config/Caddyfile.prod` (the single file that
+`pulse-prod-caddy-1` mounts as `/etc/caddy/Caddyfile`), **validated** (`Valid configuration`), then
+**reloaded** — never restarted. The container has been up 2 days continuously. Committed in the
+ams-pulse repo; pre-change backup kept at `Caddyfile.prod.bak-bedirhan-20260712`.
 
-Verify before step 2 — Let's Encrypt issuance fails without it:
+Regression-checked after the reload: `yanki`, `pulse`, apex `beyondkaira.com` all still return 200.
+
+> **NEVER `restart` that container** — it terminates TLS for every site on this VPS.
+> `reload` is atomic: a bad config is rejected, never dropped.
+
+## ⚠️ 2b. PRE-EXISTING, UNRELATED — `brier.beyondkaira.com` has no vhost and is down
+
+Not caused by this work: the pre-change backup of `Caddyfile.prod` contains **zero** occurrences of
+"brier", so the block was already missing before the portfolio was added. The brier app is still
+running on `:3000`, but Caddy has no site block for that hostname, so TLS fails
+(`tlsv1 alert internal error`) for anyone visiting it.
+
+To restore it (a committed copy of the block exists at
+`~/repo/brier-claude/deploy/Caddyfile.brier.snippet` → `reverse_proxy 161.97.172.146:3000`):
 
 ```bash
-dig @8.8.8.8 +short bedirhandemirel.beyondkaira.com   # expect 161.97.172.146
-```
-
-## 2. 🔴 BLOCKER — Publish the Caddy vhost (needs docker access)
-
-The shared TLS terminator is the container **`pulse-prod-caddy-1`**, which mounts exactly one file:
-`~/repo/ams-pulse/deploy/config/Caddyfile.prod` → `/etc/caddy/Caddyfile`. There is no import
-directory, so the new site block must live **in that file**.
-
-The agent has already appended the block (backup saved alongside it) — it is the committed copy at
-`~/repo/bedo/deploy/Caddyfile.bedirhan.snippet`. You only need to **validate + reload**:
-
-```bash
+cat ~/repo/brier-claude/deploy/Caddyfile.brier.snippet >> ~/repo/ams-pulse/deploy/config/Caddyfile.prod
 sg docker -c 'docker exec pulse-prod-caddy-1 caddy validate --config /etc/caddy/Caddyfile'
 sg docker -c 'docker exec pulse-prod-caddy-1 caddy reload   --config /etc/caddy/Caddyfile'
 ```
 
-> **NEVER `restart` that container** — it terminates TLS for brier, yanki, pulse and AMS.
-> `reload` is atomic: a bad config is rejected, never dropped.
+Left undone deliberately — brier is a different project and may have been taken down on purpose.
 
 ## 3. 🟡 Supervise the app with systemd (needs sudo)
+
+**This is the only thing standing between "live" and "survives a reboot."** The site is currently
+served by an unsupervised background process; if the box reboots, the site goes down until someone
+starts it by hand.
 
 The site is currently served by an **unsupervised `setsid nohup next start -p 3200`** the agent
 left running. It works, but it dies on reboot. Replace it:
@@ -79,12 +86,20 @@ sudo netfilter-persistent save
 Verify from **off-box**: `curl --max-time 5 http://161.97.172.146:3200/` must refuse/time out, while
 `https://bedirhandemirel.beyondkaira.com/` still returns 200.
 
-## 5. 🟢 Verify go-live
+## 5. ✅ Go-live verified (2026-07-12)
+
+```
+https://bedirhandemirel.beyondkaira.com/                  200   valid LE cert (expires 2026-10-09)
+https://bedirhandemirel.beyondkaira.com/work/vortex-...   200
+http://bedirhandemirel.beyondkaira.com/                   308 → https
+/_next/image (optimized cover)                            200
+```
+
+Re-run any time:
 
 ```bash
-curl -fsSI https://bedirhandemirel.beyondkaira.com/ | head -1        # HTTP/2 200
-curl -fsS  https://bedirhandemirel.beyondkaira.com/work/vortex-athletics -o /dev/null -w '%{http_code}\n'
-journalctl -u bedirhan-portfolio -n 30 --no-pager
+curl -fsSI https://bedirhandemirel.beyondkaira.com/ | head -1
+journalctl -u bedirhan-portfolio -n 30 --no-pager     # after step 3
 ```
 
 ---

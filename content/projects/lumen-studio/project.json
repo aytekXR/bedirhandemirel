@@ -1,0 +1,18 @@
+{
+  "title": "Lumen Studio",
+  "year": "2024",
+  "client": "Lumen Studio",
+  "services": ["Web Design", "UI/UX", "Development Direction"],
+  "description": "A portfolio site for an architectural lighting studio where the interface behaves like light.",
+  "overview": [
+    "Lumen designs lighting for museums and public spaces — work that is invisible until you stand inside it. Their website needed to make that atmosphere tangible on a screen. We designed an interface built on darkness: projects emerge from a near-black canvas, hover states bloom like a dimmer being raised, and case studies scroll like a walk through the finished space.",
+    "We art-directed the photography retouch, defined the interaction spec down to easing curves, and worked alongside their developer through launch."
+  ],
+  "results": [
+    { "value": "+3.1min", "label": "average session length after relaunch" },
+    { "value": "2", "label": "industry award shortlists in year one" }
+  ],
+  "featured": true,
+  "order": 4,
+  "art": { "variant": "gradient", "colors": ["#8ab4ff", "#08080c"] }
+}

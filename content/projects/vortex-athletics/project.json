@@ -1,0 +1,19 @@
+{
+  "title": "Vortex Athletics",
+  "year": "2025",
+  "client": "Vortex Athletics",
+  "services": ["Brand Identity", "Art Direction", "Social Campaign"],
+  "description": "A kinetic identity system for a challenger sportswear label built around motion itself.",
+  "overview": [
+    "Vortex came to us as a small performance-wear startup competing against giants with hundred-year head starts. The brief: look like the fastest thing in the room without shouting. We built the identity around a single idea — captured momentum — expressed through a spiralling monogram, a high-contrast type pairing and a photography direction that always keeps the athlete mid-move.",
+    "The system had to survive everywhere from a woven garment tag to a stadium banner. We delivered a full identity toolkit, packaging and drop-campaign templates, plus motion principles that let their in-house team animate the brand without breaking it."
+  ],
+  "results": [
+    { "value": "+180%", "label": "social engagement in the first 90 days" },
+    { "value": "48h", "label": "first product drop sold out" },
+    { "value": "3×", "label": "growth in newsletter subscribers" }
+  ],
+  "featured": true,
+  "order": 1,
+  "art": { "variant": "orbit", "colors": ["#0099ff", "#07070a"] }
+}

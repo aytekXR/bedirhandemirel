@@ -1,0 +1,17 @@
+{
+  "title": "Kinetic",
+  "year": "2023",
+  "client": "Kinetic Fitness App",
+  "services": ["App Branding", "Motion Design", "UI Art Direction"],
+  "description": "Brand and motion language for a fitness app that celebrates streaks, not statistics.",
+  "overview": [
+    "Kinetic's insight: people don't quit fitness apps because of features, they quit because the app makes them feel behind. We designed a brand that celebrates showing up — a pulse-based logomark that beats with your streak, a warm-on-dark palette, and micro-animations that reward consistency over intensity.",
+    "The motion system shipped as a spec their engineers could implement natively, keeping every bounce and spring on-brand across iOS and Android."
+  ],
+  "results": [
+    { "value": "+22%", "label": "day-30 retention after the rebrand" }
+  ],
+  "featured": false,
+  "order": 6,
+  "art": { "variant": "orbit", "colors": ["#35e0c2", "#062521"] }
+}

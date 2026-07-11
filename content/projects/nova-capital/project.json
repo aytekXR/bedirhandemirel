@@ -1,0 +1,18 @@
+{
+  "title": "Nova Capital",
+  "year": "2025",
+  "client": "Nova Capital",
+  "services": ["Pitch Deck", "Visual Storytelling", "Brand Strategy"],
+  "description": "An investor deck that turned a dense fintech thesis into a story investors could retell.",
+  "overview": [
+    "Nova's founders had traction, a sharp thesis and forty slides nobody could follow. We rebuilt the narrative from scratch: one idea per slide, a data-visual language that makes the numbers feel inevitable, and a restrained editorial layout that signals maturity in a room full of noise.",
+    "Beyond the deck we delivered a mini brand system — wordmark, chart library, document templates — so every touchpoint an investor sees speaks with the same quiet confidence."
+  ],
+  "results": [
+    { "value": "$1.2M", "label": "seed round closed within eight weeks" },
+    { "value": "12", "label": "partner meetings booked off the cold deck" }
+  ],
+  "featured": true,
+  "order": 2,
+  "art": { "variant": "bars", "colors": ["#e8e6df", "#0d0d10"] }
+}

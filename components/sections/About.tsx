@@ -23,7 +23,7 @@ export function About({ lang, t }: { lang: Lang; t: Dictionary }) {
             <ScaleReveal>
               <Image
                 src="/portrait.png"
-                alt={`${site.name} — ${t.meta.role}, ${site.city}`}
+                alt={`${site.name}, ${t.meta.role}, ${site.city}`}
                 width={1040}
                 height={1300}
                 sizes="(max-width: 768px) 100vw, 40vw"

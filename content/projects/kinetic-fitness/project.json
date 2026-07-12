@@ -5,7 +5,7 @@
   "services": ["App Branding", "Motion Design", "UI Art Direction"],
   "description": "Brand and motion language for a fitness app that celebrates streaks, not statistics.",
   "overview": [
-    "Kinetic's insight: people don't quit fitness apps because of features, they quit because the app makes them feel behind. We designed a brand that celebrates showing up — a pulse-based logomark that beats with your streak, a warm-on-dark palette, and micro-animations that reward consistency over intensity.",
+    "Kinetic's insight: people don't quit fitness apps because of features, they quit because the app makes them feel behind. We designed a brand that celebrates showing up, a pulse-based logomark that beats with your streak, a warm-on-dark palette, and micro-animations that reward consistency over intensity.",
     "The motion system shipped as a spec their engineers could implement natively, keeping every bounce and spring on-brand across iOS and Android."
   ],
   "results": [
@@ -24,7 +24,7 @@
     "description": "İstatistikleri değil, seriyi kutlayan bir fitness uygulaması için marka ve hareket dili.",
     "services": ["Uygulama Markalaması", "Hareket Tasarımı", "Arayüz Sanat Yönetimi"],
     "overview": [
-      "Kinetic'in çıkış noktası şuydu: insanlar fitness uygulamalarını özellikleri yüzünden değil, geride kalmış hissettirdiği için bırakıyor. Ortaya çıkmayı kutlayan bir marka tasarladık — serinizle birlikte atan, nabız temelli bir logo, koyu zemin üzerinde sıcak bir palet ve şiddeti değil sürekliliği ödüllendiren mikro animasyonlar.",
+      "Kinetic'in çıkış noktası şuydu: insanlar fitness uygulamalarını özellikleri yüzünden değil, geride kalmış hissettirdiği için bırakıyor. Ortaya çıkmayı kutlayan bir marka tasarladık, serinizle birlikte atan, nabız temelli bir logo, koyu zemin üzerinde sıcak bir palet ve şiddeti değil sürekliliği ödüllendiren mikro animasyonlar.",
       "Hareket sistemini, mühendislerin doğrudan uygulayabileceği bir spesifikasyon olarak teslim ettik; böylece her yaylanma ve sıçrama iOS ve Android'de markaya sadık kaldı."
     ],
     "results": [

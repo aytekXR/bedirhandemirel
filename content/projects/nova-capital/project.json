@@ -6,7 +6,7 @@
   "description": "An investor deck that turned a dense fintech thesis into a story investors could retell.",
   "overview": [
     "Nova's founders had traction, a sharp thesis and forty slides nobody could follow. We rebuilt the narrative from scratch: one idea per slide, a data-visual language that makes the numbers feel inevitable, and a restrained editorial layout that signals maturity in a room full of noise.",
-    "Beyond the deck we delivered a mini brand system — wordmark, chart library, document templates — so every touchpoint an investor sees speaks with the same quiet confidence."
+    "Beyond the deck we delivered a mini brand system (wordmark, chart library, document templates), so every touchpoint an investor sees speaks with the same quiet confidence."
   ],
   "results": [
     { "value": "$1.2M", "label": "seed round closed within eight weeks" },
@@ -25,7 +25,7 @@
     "services": ["Yatırımcı Sunumu", "Görsel Hikâye Anlatımı", "Marka Stratejisi"],
     "overview": [
       "Nova'nın kurucularında ivme vardı, keskin bir tez vardı ve kimsenin takip edemediği kırk slayt vardı. Anlatıyı sıfırdan kurduk: her slaytta tek bir fikir, sayıları kaçınılmaz hissettiren bir veri görselleştirme dili ve gürültülü bir odada olgunluk sinyali veren, kendini tutan editoryal bir düzen.",
-      "Sunumun ötesinde küçük bir marka sistemi teslim ettik — kelime markası, grafik kütüphanesi, doküman şablonları — böylece yatırımcının gördüğü her temas noktası aynı sakin özgüvenle konuşuyor."
+      "Sunumun ötesinde küçük bir marka sistemi teslim ettik (kelime markası, grafik kütüphanesi, doküman şablonları), böylece yatırımcının gördüğü her temas noktası aynı sakin özgüvenle konuşuyor."
     ],
     "results": [
       { "value": "$1.2M", "label": "sekiz hafta içinde kapanan tohum yatırım turu" },

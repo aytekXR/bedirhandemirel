@@ -76,7 +76,7 @@ function GalleryFigure({
       </ScaleReveal>
       {/* muted, not faint — a caption is readable content, and faint fails AA here */}
       <figcaption className="mt-3 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-muted">
-        ( {title} — {pad(number)} )
+        ( {title} · {pad(number)} )
       </figcaption>
     </figure>
   );

@@ -73,14 +73,14 @@ export const en = {
     label: "about",
     headline: [
       "good design doesn’t shout.",
-      "it convinces — and i build",
+      "it convinces. and i build",
       "brands with that kind of",
       "{quiet confidence.}",
     ],
     /** {city} is replaced with the city from lib/site.ts. */
     paragraphs: [
-      "i’m {firstName} — a multidisciplinary graphic designer working from {city}. my practice moves between brand identity, packaging and digital, different surfaces held to the same standard: clarity you can read at a glance.",
-      "i partner with startups finding their voice and studios that want a sharper one, anywhere in the world — from first sketch to final files. small team, honest process, work that holds up long after launch.",
+      "i’m {firstName}, a multidisciplinary graphic designer working from {city}. my practice moves between brand identity, packaging and digital: different surfaces, held to the same standard. clarity you can read at a glance.",
+      "i partner with startups finding their voice and studios that want a sharper one, anywhere in the world, from first sketch to final files. small team, honest process, work that holds up long after launch.",
     ],
     cta: "let’s talk",
   },
@@ -94,7 +94,7 @@ export const en = {
   featured: {
     label: "featured work",
     headline: ["selected {work}"],
-    blurb: "Identity, packaging and digital — built end to end, from first sketch to launch day.",
+    blurb: "Identity, packaging and digital, built end to end: from first sketch to launch day.",
     viewCase: "view case",
     more: "more work below",
   },
@@ -103,21 +103,21 @@ export const en = {
     label: "more work",
     headline: ["all {work}"],
     /** {total} is replaced with the real project count. */
-    count: "( {total} projects — 2023 → 2025 )",
+    count: "( {total} projects · 2023 → 2025 )",
     note: "( full archive available on request )",
-    empty: "( no projects yet — add a folder in content/projects/ )",
+    empty: "( no projects yet · add a folder in content/projects/ )",
   },
 
   process: {
     label: "process",
     headline: ["clear steps,", "{no guesswork.}"],
     blurb:
-      "Every project runs through the same four steps — sized to the work, never skipped. You always know where we are and what ships next.",
+      "Every project runs through the same four steps, sized to the work and never skipped. You always know where we are and what ships next.",
     steps: [
       {
         title: "discover",
         description:
-          "I start inside the brand — audit, conversations, competitors, ambitions. The brief gets sharper before anything gets drawn.",
+          "I start inside the brand: audit, conversations, competitors, ambitions. The brief gets sharper before anything gets drawn.",
         deliverables: ["audit", "research", "brief"],
       },
       {
@@ -129,7 +129,7 @@ export const en = {
       {
         title: "design",
         description:
-          "The identity system takes shape — logo, type, color, layout. I iterate in the open, so nothing lands as a surprise.",
+          "The identity system takes shape: logo, type, color, layout. I iterate in the open, so nothing lands as a surprise.",
         deliverables: ["identity", "systems", "iteration"],
       },
       {
@@ -145,7 +145,7 @@ export const en = {
     label: "services",
     headline: ["everything a brand", "needs to {be seen.}"],
     blurb:
-      "Six disciplines, one standard — work that ships on time and gets remembered. Every row below ends in the same place: a conversation.",
+      "Six disciplines, one standard. Work that ships on time and gets remembered, and every row below ends in the same place: a conversation.",
     startLabel: "start a project",
     items: [
       { name: "brand identity", blurb: "logos, type and color systems that hold up everywhere" },
@@ -164,7 +164,7 @@ export const en = {
     prompt: "( have a project in mind? )",
     /** The green-dot badge. It appears HERE only — never in the hero. */
     availability: "Available for new projects",
-    signoff: "tell me what you’re building — I’ll shape how people see it.",
+    signoff: "tell me what you’re building, and I’ll shape how people see it.",
   },
 
   footer: {
@@ -193,7 +193,7 @@ export const en = {
   },
 
   notFound: {
-    label: "( 404 — not found )",
+    label: "( 404 · not found )",
     headline: "This page {wandered off.}",
     back: "← back to home",
   },

@@ -69,7 +69,7 @@ export function Section({
           <Reveal y={16} duration={0.7}>
             <div className="rule flex items-baseline justify-between pt-4 pb-12 md:pb-16">
               <span className="meta-label">
-                ( {index !== undefined ? `${pad(index)} — ` : ""}
+                ( {index !== undefined ? `${pad(index)} · ` : ""}
                 {label} )
               </span>
               <span className="meta-label hidden sm:block" aria-hidden="true">

@@ -42,7 +42,7 @@ export function Hero({ lang, t, featured }: { lang: Lang; t: Dictionary; feature
         <Reveal y={12} duration={0.7}>
           <div className="rule flex flex-wrap items-center justify-between gap-x-6 gap-y-3 pt-4">
             <span className="meta-label">
-              ( {site.name} — {t.meta.role} )
+              ( {site.name} · {t.meta.role} )
             </span>
             <span className="meta-label">( {siteLocation} )</span>
           </div>

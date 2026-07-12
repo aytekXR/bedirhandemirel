@@ -42,7 +42,7 @@ export function Services({ lang, t }: { lang: Lang; t: Dictionary }) {
           <RevealItem key={service.name}>
             <Link
               href={localePath(lang, "/#contact")}
-              aria-label={`${service.name} — ${t.services.startLabel}`}
+              aria-label={`${service.name}: ${t.services.startLabel}`}
               className="group block"
             >
               <motion.div

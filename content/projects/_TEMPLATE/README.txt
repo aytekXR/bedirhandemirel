@@ -1,4 +1,4 @@
-TEMPLATE FOLDER — HOW TO ADD A NEW PROJECT
+TEMPLATE FOLDER: HOW TO ADD A NEW PROJECT
 ==========================================
 
 ENGLISH

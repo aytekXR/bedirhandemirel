@@ -157,7 +157,7 @@ function localize(meta: ProjectMeta & { slug: string }, lang: Lang): Project {
     ? readdirSync(galleryDir)
         .filter(isImage)
         .sort()
-        .map((f, i) => loadImage(slug, `gallery/${f}`, `${text.title} — ${i + 1}`))
+        .map((f, i) => loadImage(slug, `gallery/${f}`, `${text.title} (${i + 1})`))
     : [];
   const coverFile = readdirSync(join(CONTENT_DIR, slug)).find((f) => /^cover\./i.test(f) && isImage(f))!;
 

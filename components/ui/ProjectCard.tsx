@@ -29,7 +29,7 @@ export function ProjectCard({
     <Link
       href={localePath(lang, `/work/${project.slug}`)}
       className="group block"
-      aria-label={`${project.title} — ${t.work.viewProject}`}
+      aria-label={`${project.title}: ${t.work.viewProject}`}
     >
       <motion.div
         className="relative overflow-hidden bg-panel"

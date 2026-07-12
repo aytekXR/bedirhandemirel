@@ -39,6 +39,11 @@ log() { echo "$(date -Is) $*" >>"$LOG"; }
 cd "$REPO" || exit 1
 
 # One deploy at a time. A cron tick that lands mid-deploy just leaves.
+#
+# Every serve.sh call below passes 9>&- to close this descriptor for the child.
+# Without it the next-server we launch INHERITS fd 9, holds the flock for its
+# entire life, and every later deploy exits right here — silently, forever.
+# (That bug shipped once and killed auto-deploy after the first run.)
 exec 9>"$LOCK"
 flock -n 9 || exit 0
 
@@ -49,7 +54,7 @@ flock -n 9 || exit 0
 revive() {
   if ! ss -ltn 2>/dev/null | grep -q ":${PORT} "; then
     log "deploy: exiting with :${PORT} down — restarting the site"
-    "$REPO/scripts/serve.sh" || log "deploy: revive FAILED"
+    "$REPO/scripts/serve.sh" 9>&- || log "deploy: revive FAILED"
   fi
 }
 trap revive EXIT INT TERM
@@ -115,12 +120,12 @@ else
   fi
   # serve.sh waits for :3200 to answer before returning, so reaching the next
   # line means the old build really is back up.
-  "$REPO/scripts/serve.sh" && log "deploy: old build is serving again on :${PORT}"
+  "$REPO/scripts/serve.sh" 9>&- && log "deploy: old build is serving again on :${PORT}"
   exit 1
 fi
 
 # ── 4. Back up ──────────────────────────────────────────────────────────────
-if "$REPO/scripts/serve.sh"; then
+if "$REPO/scripts/serve.sh" 9>&-; then
   log "deploy: live on :${PORT} at $(git rev-parse --short HEAD)"
   exit 0
 fi

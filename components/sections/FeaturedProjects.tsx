@@ -45,7 +45,7 @@ export function FeaturedProjects({
             <Link
               key={project.slug}
               href={localePath(lang, `/work/${project.slug}`)}
-              aria-label={`${project.title} — ${t.work.viewProject}`}
+              aria-label={`${project.title}: ${t.work.viewProject}`}
               className="group grid grid-cols-1 items-center gap-x-6 gap-y-8 md:grid-cols-12"
             >
               <ScaleReveal className={cn("md:col-span-7", flipped && "md:order-2")}>
@@ -71,7 +71,7 @@ export function FeaturedProjects({
                 )}
               >
                 <p className="meta-label">
-                  ( {pad(i + 1)} — {project.year} )
+                  ( {pad(i + 1)} · {project.year} )
                 </p>
                 <h3 className="display mt-4 text-3xl transition-colors duration-300 group-hover:text-accent md:text-5xl">
                   {project.title}

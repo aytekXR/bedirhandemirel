@@ -81,7 +81,7 @@ export function Header({ lang, t }: { lang: Lang; t: Dictionary }) {
           <Link
             href={localePath(lang, "/")}
             className="group relative z-[70] flex items-baseline gap-2 font-display text-sm font-medium tracking-tight"
-            aria-label={`${site.name} — ${t.a11y.home}`}
+            aria-label={`${site.name}, ${t.a11y.home}`}
           >
             <span className="rounded-full bg-background/70 px-3 py-1.5 backdrop-blur-md transition-colors group-hover:text-accent">
               {site.name.toLowerCase()}

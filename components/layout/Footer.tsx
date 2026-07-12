@@ -25,7 +25,7 @@ export function Footer({ t }: { t: Dictionary }) {
     <footer className="rule">
       <Container className="flex flex-col gap-6 py-8 md:flex-row md:items-center md:justify-between">
         <p className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-muted">
-          ©{YEAR} {site.name} — {t.footer.rights}
+          ©{YEAR} {site.name} · {t.footer.rights}
         </p>
 
         <div className="flex items-center gap-5">

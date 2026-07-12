@@ -41,8 +41,8 @@ export async function generateMetadata({ params }: LayoutProps): Promise<Metadat
   return {
     metadataBase: new URL(site.url),
     title: {
-      default: `${site.name} — ${t.meta.role}`,
-      template: `%s — ${site.name}`,
+      default: `${site.name} · ${t.meta.role}`,
+      template: `%s · ${site.name}`,
     },
     description: t.meta.tagline,
     keywords: [...t.meta.keywords, site.name],
@@ -55,17 +55,17 @@ export async function generateMetadata({ params }: LayoutProps): Promise<Metadat
       },
     },
     openGraph: {
-      title: `${site.name} — ${t.meta.role}`,
+      title: `${site.name} · ${t.meta.role}`,
       description: t.meta.tagline,
       url: localePath(lang, "/"),
       siteName: site.name,
-      images: [{ url: "/og.png", width: 1600, height: 840, alt: `${site.name} — ${t.meta.ogAlt}` }],
+      images: [{ url: "/og.png", width: 1600, height: 840, alt: `${site.name} · ${t.meta.ogAlt}` }],
       locale: lang === "tr" ? "tr_TR" : "en_US",
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
-      title: `${site.name} — ${t.meta.role}`,
+      title: `${site.name} · ${t.meta.role}`,
       description: t.meta.tagline,
       images: ["/og.png"],
     },

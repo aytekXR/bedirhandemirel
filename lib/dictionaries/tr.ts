@@ -66,13 +66,13 @@ export const tr: Dictionary = {
     label: "hakkında",
     headline: [
       "iyi tasarım bağırmaz.",
-      "ikna eder — ben de markaları",
+      "ikna eder; ben de markaları",
       "tam olarak bu",
       "{sakin özgüvenle} kurarım.",
     ],
     paragraphs: [
-      "ben {firstName} — {city}’da çalışan, çok disiplinli bir grafik tasarımcıyım. pratiğim marka kimliği, ambalaj ve dijital arasında geziniyor; farklı yüzeyler, aynı ölçüt: bir bakışta okunan netlik.",
-      "sesini arayan girişimlerle ve o sesi keskinleştirmek isteyen stüdyolarla, dünyanın her yerinden çalışıyorum — ilk eskizden son dosyalara kadar. küçük ekip, dürüst süreç, lansmandan çok sonra da ayakta duran işler.",
+      "ben {firstName}, {city}’da çalışan çok disiplinli bir grafik tasarımcıyım. pratiğim marka kimliği, ambalaj ve dijital arasında geziniyor; farklı yüzeyler, aynı ölçüt: bir bakışta okunan netlik.",
+      "sesini arayan girişimlerle ve o sesi keskinleştirmek isteyen stüdyolarla, ilk eskizden son dosyalara kadar, dünyanın her yerinden çalışıyorum. küçük ekip, dürüst süreç, lansmandan çok sonra da ayakta duran işler.",
     ],
     cta: "konuşalım",
   },
@@ -87,7 +87,7 @@ export const tr: Dictionary = {
     label: "öne çıkan işler",
     headline: ["seçili {işler}"],
     blurb:
-      "Kimlik, ambalaj ve dijital — ilk eskizden lansman gününe kadar uçtan uca kurgulanır.",
+      "Kimlik, ambalaj ve dijital: ilk eskizden lansman gününe kadar uçtan uca kurgulanır.",
     viewCase: "vakayı incele",
     more: "daha fazlası aşağıda",
   },
@@ -95,33 +95,33 @@ export const tr: Dictionary = {
   gallery: {
     label: "diğer işler",
     headline: ["tüm {işler}"],
-    count: "( {total} proje — 2023 → 2025 )",
+    count: "( {total} proje · 2023 → 2025 )",
     note: "( tüm arşiv talep üzerine paylaşılır )",
-    empty: "( henüz proje yok — content/projects/ içine bir klasör ekleyin )",
+    empty: "( henüz proje yok · content/projects/ içine bir klasör ekleyin )",
   },
 
   process: {
     label: "süreç",
     headline: ["net adımlar,", "{tahmin yok.}"],
     blurb:
-      "Her proje aynı dört adımdan geçer — işin ölçüsüne göre büyür, ama asla atlanmaz. Nerede olduğumuzu ve sırada ne olduğunu her zaman bilirsiniz.",
+      "Her proje aynı dört adımdan geçer; işin ölçüsüne göre büyür, ama asla atlanmaz. Nerede olduğumuzu ve sırada ne olduğunu her zaman bilirsiniz.",
     steps: [
       {
         title: "keşfet",
         description:
-          "İşe markanın içinden başlarım — denetim, konuşmalar, rakipler, hedefler. Tek bir çizgi çizilmeden önce brief keskinleşir.",
+          "İşe markanın içinden başlarım: denetim, konuşmalar, rakipler, hedefler. Tek bir çizgi çizilmeden önce brief keskinleşir.",
         deliverables: ["denetim", "araştırma", "brief"],
       },
       {
         title: "tanımla",
         description:
-          "Bulgular bir bakış açısına dönüşür: strateji, kreatif yön ve moodboard’lar — tasarım başlamadan birlikte onaylanır.",
+          "Bulgular bir bakış açısına dönüşür: strateji, kreatif yön ve moodboard’lar, tasarım başlamadan birlikte onaylanır.",
         deliverables: ["strateji", "yön", "moodboard"],
       },
       {
         title: "tasarla",
         description:
-          "Kimlik sistemi şekillenir — logo, tipografi, renk, düzen. Açık şekilde ilerlerim; hiçbir şey sürpriz olmaz.",
+          "Kimlik sistemi şekillenir: logo, tipografi, renk, düzen. Açık şekilde ilerlerim; hiçbir şey sürpriz olmaz.",
         deliverables: ["kimlik", "sistem", "iterasyon"],
       },
       {
@@ -137,7 +137,7 @@ export const tr: Dictionary = {
     label: "hizmetler",
     headline: ["bir markanın görünür", "olmak için {ihtiyacı olan} her şey."],
     blurb:
-      "Altı disiplin, tek bir standart — zamanında teslim edilen ve akılda kalan işler. Aşağıdaki her satır aynı yerde biter: bir sohbet.",
+      "Altı disiplin, tek bir standart. Zamanında teslim edilen ve akılda kalan işler; aşağıdaki her satır aynı yerde biter: bir sohbet.",
     startLabel: "projeye başla",
     items: [
       {
@@ -161,7 +161,7 @@ export const tr: Dictionary = {
     marquee: "birlikte çalışalım",
     prompt: "( aklınızda bir proje mi var? )",
     availability: "Yeni projelere açığım",
-    signoff: "ne inşa ettiğinizi anlatın — insanların onu nasıl gördüğünü ben şekillendireyim.",
+    signoff: "ne inşa ettiğinizi anlatın; insanların onu nasıl gördüğünü ben şekillendireyim.",
   },
 
   footer: {
@@ -190,7 +190,7 @@ export const tr: Dictionary = {
   },
 
   notFound: {
-    label: "( 404 — sayfa yok )",
+    label: "( 404 · sayfa yok )",
     headline: "Bu sayfa {kaybolmuş.}",
     back: "← ana sayfaya dön",
   },

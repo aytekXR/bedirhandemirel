@@ -12,7 +12,7 @@ import { Reveal, RevealGroup, RevealItem, TextReveal, ScaleReveal, Parallax } fr
 
 /** "brand & digital"-style scope line, derived from the first service. */
 function deriveScope(services: string[]): string {
-  return services.slice(0, 2).join(" & ").toLowerCase() || "—";
+  return services.slice(0, 2).join(" & ").toLowerCase() || "·";
 }
 
 export function ProjectHero({ project, lang, t }: { project: Project; lang: Lang; t: Dictionary }) {
@@ -24,7 +24,7 @@ export function ProjectHero({ project, lang, t }: { project: Project; lang: Lang
           <div className="flex items-center justify-between gap-4">
             <ArrowLink href={localePath(lang, "/#work")}>{t.work.allWork}</ArrowLink>
             <span className="meta-label">
-              ( {t.work.caseStudy} — {project.year} )
+              ( {t.work.caseStudy} · {project.year} )
             </span>
           </div>
         </Reveal>

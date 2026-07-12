@@ -25,7 +25,9 @@
 set -uo pipefail
 
 REPO="/home/aytek/repo/bedo"
-BRANCH="main"
+# Overridable only so the failure path can be rehearsed against a throwaway
+# branch (see docs/DEPLOYING.md). Production always tracks main.
+BRANCH="${DEPLOY_BRANCH:-main}"
 PORT=3200
 LOG="$REPO/deploy.log"
 LOCK="$REPO/.deploy.lock"

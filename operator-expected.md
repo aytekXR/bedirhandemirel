@@ -48,29 +48,32 @@ sg docker -c 'docker exec pulse-prod-caddy-1 caddy reload   --config /etc/caddy/
 
 Left undone deliberately — brier is a different project and may have been taken down on purpose.
 
-## 3. 🟡 Supervise the app with systemd (needs sudo)
+## 3. ✅ DONE — survives a reboot, and auto-publishes (no sudo needed after all)
 
-**This is the only thing standing between "live" and "survives a reboot."** The site is currently
-served by an unsupervised background process; if the box reboots, the site goes down until someone
-starts it by hand.
+The systemd unit was never installable (sudo wants a password), so this now uses the **user
+crontab**, exactly as `brier-web` already does on this box:
 
-The site is currently served by an **unsupervised `setsid nohup next start -p 3200`** the agent
-left running. It works, but it dies on reboot. Replace it:
-
-```bash
-cd ~/repo/bedo
-# kill the nohup fallback so the unit can bind :3200
-PID=$(ss -ltnp 'sport = :3200' | grep -oP 'pid=\K[0-9]+' | head -1)
-[ -n "$PID" ] && kill -9 "$PID" || echo ':3200 already free'
-
-sudo cp deploy/bedirhan-portfolio.service /etc/systemd/system/
-sudo systemctl daemon-reload
-sudo systemctl enable --now bedirhan-portfolio
-systemctl status bedirhan-portfolio --no-pager
+```cron
+@reboot /home/aytek/repo/bedo/scripts/serve.sh
+*/5 * * * * /home/aytek/repo/bedo/scripts/auto-deploy.sh
 ```
 
-The unit carries the **nvm PATH line** (`Environment=PATH=/home/aytek/.local/bin:…`) — node is not on
-systemd's default PATH on this host and the unit will not start without it. Do not remove it.
+- `@reboot` **closes the reboot gap** the systemd unit was meant to close.
+- `*/5` polls GitHub and republishes whatever lands on `main`, which is what lets **Bedirhan
+  publish from github.com in his browser with no server access**. See `docs/DEPLOYING.md`.
+
+Verified end to end: a push to `main` was detected by cron and published on its own, and a
+deliberately-broken `project.json` failed the build and left the previous, working site serving.
+
+`deploy/bedirhan-portfolio.service` is kept for a future host that has root. To stop auto-deploying,
+`crontab -e` and delete the `*/5` line (keep `@reboot`).
+
+Deploy by hand at any time:
+
+```bash
+cd ~/repo/bedo && ./scripts/auto-deploy.sh --force     # pull + rebuild + restart
+tail -f ~/repo/bedo/deploy.log
+```
 
 ## 4. 🟡 Firewall port 3200 (needs sudo)
 

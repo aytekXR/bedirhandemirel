@@ -3,8 +3,12 @@
 
 # next.js
 /.next/
+/.next.bak/
 /out/
 next-env.d.ts
+
+# deploy runtime state (see scripts/auto-deploy.sh)
+/.deploy.lock
 
 # production
 /build

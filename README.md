@@ -5,6 +5,9 @@ The personal portfolio site of graphic designer **Bedirhan Demirel**: a dark-fir
 > **Adding, editing or removing a project?** You don't need this file. Read
 > **[`docs/ADDING-PROJECTS.md`](docs/ADDING-PROJECTS.md)** — a step-by-step guide, in Turkish and
 > English, written for someone who has never programmed.
+>
+> **Publishing a change?** See **[`docs/DEPLOYING.md`](docs/DEPLOYING.md)** — Bedirhan can publish
+> straight from github.com in a browser, with no server access at all.
 
 ---
 
@@ -60,10 +63,14 @@ npm run typecheck    # check the TypeScript without building
 │   ├── image-size.ts        Reads image dimensions from file headers
 │   └── utils.ts             Small helpers
 ├── public/                  portrait.png (About photo) + og.png (link-preview card)
-├── scripts/                 generate-placeholders.mjs — demo artwork generator
+├── scripts/
+│   ├── serve.sh             Starts the built site on :3200 (also the @reboot entry)
+│   ├── auto-deploy.sh       Pulls from GitHub and republishes — the auto-deploy poller
+│   └── generate-placeholders.mjs   Demo artwork generator
 ├── deploy/                  Production install runbook (deploy/INSTALL.md)
 └── docs/
     ├── ADDING-PROJECTS.md   ★ The non-developer guide to managing projects (TR + EN)
+    ├── DEPLOYING.md         ★ How Bedirhan publishes from a browser; operator cron setup
     └── DESIGN.md            The design system: colors, type, spacing, motion rules
 ```
 

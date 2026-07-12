@@ -8,6 +8,8 @@
     "build": "next build",
     "start": "next start",
     "start:prod": "next start -p 3200 -H 0.0.0.0",
+    "serve": "scripts/serve.sh",
+    "deploy": "scripts/auto-deploy.sh --force",
     "placeholders": "node scripts/generate-placeholders.mjs",
     "typecheck": "tsc --noEmit"
   },

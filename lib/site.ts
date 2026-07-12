@@ -22,8 +22,10 @@ export const site = {
   /** Three-letter clock prefix, e.g. "ank 14:32:07". */
   clockLabel: "ank",
   socials: [
+    { label: "Behance", href: "https://www.behance.net/bedirhandemirel" },
     { label: "Instagram", href: "https://www.instagram.com/gucebedirhan" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/bedirhan-demirel/" },
+    { label: "X", href: "https://x.com/gucebedirhan" },
   ],
   /**
    * Client names shown in the marquee strip. Placeholder demo brands —

@@ -45,7 +45,12 @@ cd "$REPO" || exit 1
 # entire life, and every later deploy exits right here — silently, forever.
 # (That bug shipped once and killed auto-deploy after the first run.)
 exec 9>"$LOCK"
-flock -n 9 || exit 0
+if ! flock -n 9; then
+  # Say so out loud. A silently-skipped deploy is exactly how the fd-9 leak stayed
+  # invisible: a stuck lock and "nothing to do" both looked like a clean exit 0.
+  log "deploy: skipped, the lock is held (pid $(fuser "$LOCK" 2>/dev/null | tr -d ' '))"
+  exit 0
+fi
 
 # Dead-man's switch. Between stop_app and the restart there is a window where
 # nothing is serving; if the script dies in it (SIGTERM, a timeout, an unhandled

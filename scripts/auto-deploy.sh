@@ -40,6 +40,18 @@ cd "$REPO" || exit 1
 exec 9>"$LOCK"
 flock -n 9 || exit 0
 
+# Dead-man's switch. Between stop_app and the restart there is a window where
+# nothing is serving; if the script dies in it (SIGTERM, a timeout, an unhandled
+# error) the site would stay dark. Whatever happens, if we're leaving and :3200
+# is silent, bring it back up.
+revive() {
+  if ! ss -ltn 2>/dev/null | grep -q ":${PORT} "; then
+    log "deploy: exiting with :${PORT} down — restarting the site"
+    "$REPO/scripts/serve.sh" || log "deploy: revive FAILED"
+  fi
+}
+trap revive EXIT INT TERM
+
 FORCE="${1:-}"
 
 # ── 1. Has anything changed? ────────────────────────────────────────────────
@@ -99,21 +111,17 @@ else
     rm -rf "$REPO/.next"
     mv "$REPO/.next.bak" "$REPO/.next"
   fi
-  "$REPO/scripts/serve.sh"
-  log "deploy: old build is serving again on :${PORT}"
+  # serve.sh waits for :3200 to answer before returning, so reaching the next
+  # line means the old build really is back up.
+  "$REPO/scripts/serve.sh" && log "deploy: old build is serving again on :${PORT}"
   exit 1
 fi
 
 # ── 4. Back up ──────────────────────────────────────────────────────────────
-"$REPO/scripts/serve.sh"
+if "$REPO/scripts/serve.sh"; then
+  log "deploy: live on :${PORT} at $(git rev-parse --short HEAD)"
+  exit 0
+fi
 
-for _ in $(seq 1 30); do
-  if curl -fsS -o /dev/null "http://127.0.0.1:${PORT}/"; then
-    log "deploy: live on :${PORT} at $(git rev-parse --short HEAD)"
-    exit 0
-  fi
-  sleep 1
-done
-
-log "deploy: WARNING — started but :${PORT} did not answer within 30s"
+log "deploy: WARNING — new build started but :${PORT} never answered"
 exit 1

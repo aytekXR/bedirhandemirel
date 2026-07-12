@@ -28,5 +28,24 @@ if [ ! -d "$REPO/.next" ]; then
 fi
 
 echo "$(date -Is) serve: starting on :${PORT}" >>"$LOG"
-exec setsid ./node_modules/.bin/next start -p "$PORT" -H 0.0.0.0 \
-  >>"$LOG" 2>&1 </dev/null
+
+# Detach and RETURN. It must not `exec` the server: auto-deploy.sh calls this
+# script and then health-checks the port, so a serve.sh that never returns would
+# hang the deploy forever (and a timeout killing the process group would take the
+# server down with it — which is exactly what happened once). setsid + nohup put
+# the server in its own session, so it outlives both this script and cron.
+setsid nohup ./node_modules/.bin/next start -p "$PORT" -H 0.0.0.0 \
+  >>"$LOG" 2>&1 </dev/null &
+disown 2>/dev/null || true
+
+# Don't report success until the port is actually accepting connections.
+for _ in $(seq 1 30); do
+  if curl -fsS -o /dev/null --max-time 2 "http://127.0.0.1:${PORT}/"; then
+    echo "$(date -Is) serve: up on :${PORT}" >>"$LOG"
+    exit 0
+  fi
+  sleep 1
+done
+
+echo "$(date -Is) serve: FAILED — :${PORT} did not answer within 30s" >>"$LOG"
+exit 1

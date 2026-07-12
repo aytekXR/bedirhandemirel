@@ -4,6 +4,9 @@
 certificate (issued 2026-07-11, renews automatically), HTTP→HTTPS 308 redirect, security headers
 present, case-study pages and image optimization all working.
 
+**Now bilingual:** English at `/`, Turkish at `/tr` (`/tr/work/<slug>` for cases). Both are
+statically generated. `/en` 308-redirects to `/` so each page has exactly one address.
+
 What remains below needs **`sudo`, which requires a password the agent does not have**. Everything
 else (DNS was set by you; the Caddy vhost was validated + reloaded by the agent via `sg docker`) is
 already done.
@@ -112,14 +115,18 @@ honest-looking but fictional — do not leave it up as if it were real work.
 | What | Where | Why |
 |---|---|---|
 | **Email address** | `lib/site.ts` → `email` | currently `hello@bedirhandemirel.com` — a guess, not a real inbox |
-| **Social links** | `lib/site.ts` → `socials` | Behance/Instagram/LinkedIn/X URLs are guessed handles |
 | **Client names** | `lib/site.ts` → `clients` | 10 invented brands in the marquee |
-| **Stats** | `lib/site.ts` → `stats` | "6 years / 40 projects / 25 clients / 4 awards" are invented |
+| **Stats** | `lib/dictionaries/en.ts` + `tr.ts` → `hero.stats` | "6+ years / 40+ projects / 25+ clients / 4 awards" are invented. Edit **both** files |
 | **8 projects** | `content/projects/*/` | invented case studies + generated abstract artwork |
 | **Portrait + OG card** | `public/portrait.png`, `public/og.png` | generated gradients, not a photo |
 
-Replacing a project = delete its folder, add a new folder with `project.json` + `cover.jpg` +
-`gallery/`. **No code changes.** Full instructions: `README.md` → "Adding a new project".
+✅ **Already real:** Ankara (not Istanbul), Instagram `@gucebedirhan`, LinkedIn
+`/in/bedirhan-demirel`. The invented Behance/X profiles were removed.
+
+Adding a project = copy `content/projects/_TEMPLATE/`, rename it, fill in `project.json`, drop in
+`cover.jpg` + `gallery/`. Removing one = delete the folder. **No code changes ever.**
+Bedirhan's guide (Turkish + English, written for a non-programmer):
+**`docs/ADDING-PROJECTS.md`**.
 
 ## 7. 🟢 Optional polish (not blocking)
 

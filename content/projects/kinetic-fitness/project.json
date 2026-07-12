@@ -9,9 +9,27 @@
     "The motion system shipped as a spec their engineers could implement natively, keeping every bounce and spring on-brand across iOS and Android."
   ],
   "results": [
-    { "value": "+22%", "label": "day-30 retention after the rebrand" }
+    { "value": "+22%", "label": "day-30 retention after the rebrand" },
+    { "value": "4.8", "label": "app store rating within two release cycles" }
+  ],
+  "tools": ["Figma", "After Effects", "Adobe Illustrator", "Lottie"],
+  "links": [
+    { "label": "Live site", "href": "https://example.com" },
+    { "label": "Behance case", "href": "https://example.com" }
   ],
   "featured": false,
   "order": 6,
-  "art": { "variant": "orbit", "colors": ["#35e0c2", "#062521"] }
+  "art": { "variant": "orbit", "colors": ["#35e0c2", "#062521"] },
+  "tr": {
+    "description": "İstatistikleri değil, seriyi kutlayan bir fitness uygulaması için marka ve hareket dili.",
+    "services": ["Uygulama Markalaması", "Hareket Tasarımı", "Arayüz Sanat Yönetimi"],
+    "overview": [
+      "Kinetic'in çıkış noktası şuydu: insanlar fitness uygulamalarını özellikleri yüzünden değil, geride kalmış hissettirdiği için bırakıyor. Ortaya çıkmayı kutlayan bir marka tasarladık — serinizle birlikte atan, nabız temelli bir logo, koyu zemin üzerinde sıcak bir palet ve şiddeti değil sürekliliği ödüllendiren mikro animasyonlar.",
+      "Hareket sistemini, mühendislerin doğrudan uygulayabileceği bir spesifikasyon olarak teslim ettik; böylece her yaylanma ve sıçrama iOS ve Android'de markaya sadık kaldı."
+    ],
+    "results": [
+      { "value": "+22%", "label": "yeni kimlik sonrası 30. gün kullanıcı tutma" },
+      { "value": "4.8", "label": "iki sürüm içinde uygulama mağazası puanı" }
+    ]
+  }
 }

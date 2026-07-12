@@ -1,6 +1,10 @@
 # Bedirhan Demirel — Portfolio
 
-The personal portfolio site of graphic designer **Bedirhan Demirel**: a dark-first, single-page site with oversized display type, an electric-blue accent, quiet mono labels, soft scroll-in animations, and a case-study subpage for every project. Built with **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS v4**, **Framer Motion**, and **Lucide** icons. All portfolio content lives in plain folders and JSON files — adding or removing a project never requires touching code.
+The personal portfolio site of graphic designer **Bedirhan Demirel**: a dark-first, single-page site with oversized display type, an electric-blue accent, quiet mono labels, soft scroll-in animations, and a case-study subpage for every project. Available in **English and Turkish**. Built with **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS v4**, **Framer Motion**, and **Lucide** icons. All portfolio content lives in plain folders and JSON files — adding or removing a project never requires touching code.
+
+> **Adding, editing or removing a project?** You don't need this file. Read
+> **[`docs/ADDING-PROJECTS.md`](docs/ADDING-PROJECTS.md)** — a step-by-step guide, in Turkish and
+> English, written for someone who has never programmed.
 
 ---
 
@@ -30,119 +34,79 @@ npm run typecheck    # check the TypeScript without building
 
 ```
 ├── app/                     Pages & routing (Next.js App Router)
-│   ├── page.tsx             The home page (hero, about, clients, work, process, services, contact)
-│   ├── work/[slug]/         Case-study page for each project
+│   ├── [lang]/              Every page, rendered once per language (en, tr)
+│   │   ├── page.tsx         The home page (hero, about, clients, work, process, services, contact)
+│   │   ├── work/[slug]/     Case-study page for each project
+│   │   ├── layout.tsx       Root layout: fonts, metadata, theme script
+│   │   └── not-found.tsx    404 page
 │   ├── content/[...file]/   Serves project images straight from content/ (route.ts)
-│   ├── layout.tsx           Root layout: fonts, metadata, theme script
 │   ├── globals.css          Theme tokens (colors, fonts) + base styles
-│   ├── sitemap.ts           Auto-generated sitemap.xml
+│   ├── sitemap.ts           Auto-generated sitemap.xml (both languages)
 │   └── robots.ts            Auto-generated robots.txt
+├── proxy.ts                 Language routing: rewrites "/" to /en, leaves /tr alone
 ├── components/
-│   ├── layout/              Header, Footer, theme toggle, local-time widget
+│   ├── layout/              Header, Footer, theme toggle, language switch, clock
 │   ├── motion/              Shared Framer Motion animation primitives
 │   ├── sections/            Home-page sections (Hero, About, Clients, …)
 │   ├── ui/                  Small reusable pieces (Section shell, ProjectCard, buttons)
 │   └── work/                Case-study page pieces (hero, gallery, prev/next nav)
-├── content/projects/        ★ Your portfolio — one folder per project (see below)
+├── content/projects/        ★ Your portfolio — one folder per project
+│   └── _TEMPLATE/           ★ Copy this folder to start a new project
 ├── lib/
-│   ├── site.ts              ★ Your personal info — name, email, socials, stats
+│   ├── site.ts              ★ Your personal info — name, email, socials, city, clients
+│   ├── dictionaries/        ★ All the site's words: en.ts and tr.ts
+│   ├── i18n.ts              Language helpers (which URL belongs to which language)
 │   ├── projects.ts          Reads content/projects/ and validates project.json
 │   ├── image-size.ts        Reads image dimensions from file headers
 │   └── utils.ts             Small helpers
 ├── public/                  portrait.png (About photo) + og.png (link-preview card)
 ├── scripts/                 generate-placeholders.mjs — demo artwork generator
 ├── deploy/                  Production install runbook (deploy/INSTALL.md)
-└── docs/DESIGN.md           The design system: colors, type, spacing, motion rules
+└── docs/
+    ├── ADDING-PROJECTS.md   ★ The non-developer guide to managing projects (TR + EN)
+    └── DESIGN.md            The design system: colors, type, spacing, motion rules
 ```
 
-The two starred entries are the only places you'll normally edit.
+The starred entries are the only places you'll normally edit.
+
+## Languages
+
+The site is bilingual and fully static — both languages are pre-rendered at build time.
+
+| | URL |
+|---|---|
+| English (default) | `/` and `/work/<slug>` |
+| Turkish | `/tr` and `/tr/work/<slug>` |
+
+- **Interface text** (headlines, buttons, navigation, the process steps, the services list) lives in
+  **`lib/dictionaries/en.ts`** and **`lib/dictionaries/tr.ts`**. The two files have the same shape —
+  if you add a key to one and forget the other, the build fails rather than silently shipping
+  English text to Turkish visitors.
+- **Project text** is translated inside each `project.json`, in an optional `"tr"` block. See
+  [`docs/ADDING-PROJECTS.md`](docs/ADDING-PROJECTS.md).
+- A `{word}` in curly braces inside a dictionary headline is rendered in the italic serif accent —
+  that's how `"makes {brands}"` becomes *makes* ***brands***.
 
 ---
 
 ## ★ Adding a new project
 
-Every folder inside `content/projects/` that contains a `project.json` automatically becomes a project — on the home page **and** as its own case-study page at `/work/<folder-name>` (with prev/next navigation between projects). No code changes, no lists to update anywhere.
+**The full walkthrough — written for a non-programmer, in Turkish and English — is
+[`docs/ADDING-PROJECTS.md`](docs/ADDING-PROJECTS.md). Read that one.** This is the summary.
 
-### 1. Create a folder
+Every folder inside `content/projects/` that contains a `project.json` automatically becomes a project — on the home page **and** as its own case-study page at `/work/<folder-name>` (with prev/next navigation), in both languages. No code changes, no lists to update anywhere.
 
-The folder name becomes the page URL, so keep it lowercase with hyphens:
+1. **Copy `content/projects/_TEMPLATE/`** and rename the copy — the folder name becomes the URL, so use `lowercase-with-dashes` (no spaces, no Turkish characters).
+2. **Fill in `project.json`.** Required: `title`, `year`, `client`, `services`, `description`. Optional: `overview`, `results`, `tools`, `links`, `featured`, `order`, and a `"tr"` block holding the Turkish text.
+3. **Add `cover.jpg`** (or `.png` / `.webp`) in the folder, and any number of images in `gallery/` — they display sorted by filename, so name them `01.jpg`, `02.jpg`, …
+4. **Delete the `README.txt`** that came from the template.
+5. `npm run dev` and check `http://localhost:3000/work/<folder-name>`.
 
-```bash
-mkdir -p content/projects/my-project/gallery
-```
+A folder whose name starts with `_` is ignored by the site — that's why `_TEMPLATE` never appears online, and it's also how you hide a project without deleting it.
 
-### 2. Create `project.json` inside it
+If a required field is missing, or the JSON has a typo, the build stops with a plain-English error naming the exact file and field.
 
-A complete example (every field explained in the table below):
-
-```json
-{
-  "title": "Atlas Coffee Roasters",
-  "year": "2024",
-  "client": "Atlas Coffee Roasters",
-  "services": ["Packaging", "Brand Identity", "Illustration"],
-  "description": "Single-origin packaging that reads like a travel journal.",
-  "overview": [
-    "First paragraph of the case study — the challenge and your approach.",
-    "Second paragraph — how the identity extends across touchpoints."
-  ],
-  "results": [
-    { "value": "+64%", "label": "retail shelf sell-through in six months" },
-    { "value": "2.4×", "label": "subscription sign-ups after relaunch" }
-  ],
-  "featured": true,
-  "order": 3
-}
-```
-
-| Field | Required | Type | What it does |
-|---|---|---|---|
-| `title` | **yes** | text | Project name, shown on cards and the case-study page |
-| `year` | **yes** | text | Year label, e.g. `"2024"` |
-| `client` | **yes** | text | Client name shown in the project meta |
-| `services` | **yes** | list of text | Tags like `["Brand Identity", "Packaging"]` |
-| `description` | **yes** | text | One-liner shown on the project card |
-| `overview` | no | list of text | Case-study paragraphs on the project page (one string per paragraph) |
-| `results` | no | list of `{value, label}` | Outcome metrics on the project page, e.g. `{"value": "+64%", "label": "…"}` |
-| `featured` | no | true/false | `true` = big, full-width row on the home page; otherwise the project sits in the smaller grid below |
-| `order` | no | number | Sort position, lowest first. Projects without `order` go last (then alphabetical by folder name) |
-| `art` | no | object | Only used by the placeholder generator (`{"variant": "waves", "colors": ["#e2725b", "#160b07"]}`). Ignore it for real projects — you can delete it |
-
-If a required field is missing (or the JSON has a typo), the build stops with a clear error message telling you exactly which file and which field to fix.
-
-### 3. Add a cover image
-
-Drop one file named `cover.jpg` (or `.jpeg` / `.png` / `.webp`) directly in the project folder. This is the image used on cards and at the top of the case-study page. Around **1600px wide, 4:3** works best.
-
-### 4. Add gallery images
-
-Put any number of `.jpg` / `.jpeg` / `.png` / `.webp` files in the `gallery/` subfolder. They appear on the case-study page **sorted by filename**, so name them `01.jpg`, `02.jpg`, `03.jpg`, … to control the order. Around **1600px wide** is plenty; mixing landscape (4:3) and portrait images gives the page a nice editorial rhythm. The gallery folder is optional — a project with just a cover works fine.
-
-Your finished folder looks like this:
-
-```
-content/projects/my-project/
-├── project.json
-├── cover.jpg
-└── gallery/
-    ├── 01.jpg
-    ├── 02.jpg
-    └── 03.jpg
-```
-
-### 5. Preview
-
-```bash
-npm run dev
-```
-
-Check the home page and `http://localhost:3000/work/my-project`. Image sizes and optimization are handled automatically — no resizing or configuration needed.
-
-### 6. Commit and deploy
-
-Commit the new folder and redeploy. The live site serves a pre-built version, so new content shows up after a rebuild + restart on the server — the exact commands are in [Deployment](#deployment). That's it.
-
-**Removing a project** is just as simple: delete its folder. **Reordering** is editing the `order` numbers. Nothing else in the codebase references individual projects.
+**Removing a project** = delete its folder. **Reordering** = change the `order` numbers (lowest first). Nothing else in the codebase references individual projects.
 
 ---
 
@@ -155,9 +119,10 @@ Everything you see in the demo is **generated placeholder art**, not real work:
 
 To make the site yours:
 
-1. Delete the demo project folders in `content/projects/` and add your real projects following the steps above.
+1. Delete the demo project folders in `content/projects/` (keep `_TEMPLATE`) and add your real projects — see [`docs/ADDING-PROJECTS.md`](docs/ADDING-PROJECTS.md).
 2. Replace `public/portrait.png` with a real photo of you (portrait orientation, roughly 1040×1300).
 3. Replace `public/og.png` with a real link-preview card (roughly 1600×840).
+4. Update the placeholder client names in `lib/site.ts`, and the placeholder statistics (`6+ years`, `40+ projects`, …) in **both** `lib/dictionaries/en.ts` and `lib/dictionaries/tr.ts`.
 
 If you ever want to regenerate the demo art (for example while experimenting), run:
 
@@ -169,15 +134,18 @@ It rebuilds the placeholder covers, galleries, portrait, and OG card. It's deter
 
 ## Personalizing the site
 
-**`lib/site.ts` is the single config file for everything about you.** Edit it and the whole site updates — header, contact section, footer, and SEO tags:
+Personal facts that are **the same in both languages** live in **`lib/site.ts`**. Edit it and the
+whole site updates — header, contact section, footer, and SEO tags:
 
-- `name`, `role`, `tagline`, `location`, `timezone`, `availability`
+- `name`, `firstName`, `city`, `country`, `timezone`, `clockLabel`
 - `email` — **currently a placeholder, must be updated before launch**
-- `socials` — **currently placeholder links (Behance, Instagram, LinkedIn, X); point them at your real profiles or delete entries**
+- `socials` — Instagram (`@gucebedirhan`) and LinkedIn are real; add or remove entries freely
 - `clients` — the names in the scrolling client strip (demo brands right now)
-- `stats` — the counters in the About section (placeholder numbers)
-- `nav` — the menu items, in display order
 - `url` — the live domain, used for SEO and the sitemap
+
+Anything that **differs between English and Turkish** — the role, the tagline, every headline and
+sentence, the nav labels, the process steps, the services list, the placeholder statistics — lives in
+**`lib/dictionaries/en.ts`** and **`lib/dictionaries/tr.ts`** instead. Edit the same key in both.
 
 **Look & feel:** colors, fonts, and theme tokens live in `app/globals.css` (both dark and light mode are defined there). Before changing anything visual, read `docs/DESIGN.md` — it is the design system for the whole site and explains the tokens, type scale, spacing, and motion rules.
 

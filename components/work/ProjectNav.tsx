@@ -11,6 +11,8 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { Project } from "@/lib/projects";
+import type { Dictionary } from "@/lib/dictionaries";
+import { localePath, type Lang } from "@/lib/i18n";
 import { Container } from "@/components/ui";
 import { Reveal } from "@/components/motion/primitives";
 
@@ -20,18 +22,28 @@ const TITLE =
 
 const ICON = "size-5 shrink-0 transition-transform duration-300 sm:size-7 md:size-8";
 
-export function ProjectNav({ prev, next }: { prev: Project; next: Project }) {
+export function ProjectNav({
+  prev,
+  next,
+  lang,
+  t,
+}: {
+  prev: Project;
+  next: Project;
+  lang: Lang;
+  t: Dictionary;
+}) {
   return (
-    <nav aria-label="Project navigation" className="rule">
+    <nav aria-label={t.work.nav} className="rule">
       <Container>
         <Reveal>
           <div className="grid grid-cols-2 divide-x divide-line">
             {/* previous case */}
             <Link
-              href={`/work/${prev.slug}`}
+              href={localePath(lang, `/work/${prev.slug}`)}
               className="group flex min-w-0 flex-col items-start justify-between gap-8 py-14 pr-6 md:gap-12 md:py-20 md:pr-12"
             >
-              <span className="meta-label">( previous )</span>
+              <span className="meta-label">( {t.work.previous} )</span>
               <span className="flex min-w-0 items-center gap-3 md:gap-5">
                 <ArrowLeft aria-hidden="true" className={`${ICON} group-hover:-translate-x-1.5`} />
                 <span className={TITLE}>{prev.title}</span>
@@ -40,10 +52,10 @@ export function ProjectNav({ prev, next }: { prev: Project; next: Project }) {
 
             {/* next case */}
             <Link
-              href={`/work/${next.slug}`}
+              href={localePath(lang, `/work/${next.slug}`)}
               className="group flex min-w-0 flex-col items-end justify-between gap-8 py-14 pl-6 text-right md:gap-12 md:py-20 md:pl-12"
             >
-              <span className="meta-label">( next )</span>
+              <span className="meta-label">( {t.work.next} )</span>
               <span className="flex min-w-0 items-center gap-3 md:gap-5">
                 <span className={TITLE}>{next.title}</span>
                 <ArrowRight aria-hidden="true" className={`${ICON} group-hover:translate-x-1.5`} />
@@ -57,10 +69,10 @@ export function ProjectNav({ prev, next }: { prev: Project; next: Project }) {
             {/* raw mono utilities instead of .meta-label so hover:text-accent
                 (layered) is not overridden by the unlayered .meta-label color */}
             <Link
-              href="/#gallery"
+              href={localePath(lang, "/#gallery")}
               className="font-mono text-xs uppercase tracking-[0.14em] text-muted transition-colors duration-300 hover:text-accent"
             >
-              ( back to all work )
+              {t.work.backToAll}
             </Link>
           </div>
         </Reveal>

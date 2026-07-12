@@ -9,6 +9,7 @@
  */
 import Image from "next/image";
 import type { Project, ProjectImage } from "@/lib/projects";
+import type { Dictionary } from "@/lib/dictionaries";
 import { Container } from "@/components/ui";
 import { ScaleReveal, Parallax } from "@/components/motion/primitives";
 import { pad } from "@/lib/utils";
@@ -81,11 +82,11 @@ function GalleryFigure({
   );
 }
 
-export function ProjectGalleryImages({ project }: { project: Project }) {
+export function ProjectGalleryImages({ project, t }: { project: Project; t: Dictionary }) {
   if (project.gallery.length === 0) return null;
 
   return (
-    <section aria-label="Project gallery" className="py-20 md:py-28">
+    <section aria-label={t.work.gallery} className="py-20 md:py-28">
       <Container className="space-y-6 md:space-y-10">
         {chunkGallery(project.gallery).map((chunk) =>
           chunk.images.length === 2 ? (

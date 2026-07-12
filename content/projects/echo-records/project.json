@@ -8,7 +8,28 @@
     "Echo signs artists precisely because they don't sound alike, so a rigid identity would have been a lie. We designed a system built to be broken: a wordmark that each release may stretch, echo or degrade according to simple rules, and a sleeve grid that keeps the catalog recognizable in a record-store rack even when every cover misbehaves differently.",
     "We also art-directed the first three releases and designed a web shop where the catalog plays, sorts and sells itself."
   ],
+  "results": [
+    { "value": "12", "label": "releases shipped on the system in year one" },
+    { "value": "+95%", "label": "direct-to-fan store revenue" }
+  ],
+  "tools": ["Adobe Illustrator", "Photoshop", "InDesign", "Figma"],
+  "links": [
+    { "label": "Live site", "href": "https://example.com" },
+    { "label": "Behance case", "href": "https://example.com" }
+  ],
   "featured": false,
   "order": 8,
-  "art": { "variant": "bars", "colors": ["#f43f5e", "#16030a"] }
+  "art": { "variant": "bars", "colors": ["#f43f5e", "#16030a"] },
+  "tr": {
+    "description": "Her yeni albümün markayı bilerek bozmasına izin veren bağımsız bir plak şirketi kimliği.",
+    "services": ["Marka Kimliği", "Kapak Sanat Yönetimi", "Web Tasarımı"],
+    "overview": [
+      "Echo, sanatçılarıyla tam da birbirine benzemedikleri için çalışıyor; katı bir kimlik burada yalan olurdu. Bozulmak üzere kurulmuş bir sistem tasarladık: her albümün basit kurallar dahilinde esnetebileceği, yankılatabileceği ya da aşındırabileceği bir kelime markası ve her kapak farklı bir yoldan çıkarken bile katalogu plakçı rafında tanınır tutan bir kapak gridi.",
+      "İlk üç albümün sanat yönetimini de üstlendik ve katalogun kendini çaldığı, sıraladığı ve sattığı bir web mağazası tasarladık."
+    ],
+    "results": [
+      { "value": "12", "label": "ilk yılda sistemle yayımlanan albüm" },
+      { "value": "+95%", "label": "doğrudan dinleyiciye satış geliri" }
+    ]
+  }
 }

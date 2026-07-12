@@ -1,0 +1,35 @@
+{
+  "title": "Project Name Here",
+  "year": "2025",
+  "client": "Client Name Here",
+  "services": ["Service One", "Service Two", "Service Three"],
+  "description": "One-line summary shown on the project card. Keep it short.",
+  "overview": [
+    "First paragraph: the problem, the brief, the insight you started from.",
+    "Second paragraph: what you designed and delivered, and what it changed."
+  ],
+  "results": [
+    { "value": "+000%", "label": "what this number measures" },
+    { "value": "0×", "label": "what this number measures" }
+  ],
+  "tools": ["Adobe Illustrator", "Photoshop", "InDesign"],
+  "links": [
+    { "label": "Live site", "href": "https://example.com" },
+    { "label": "Behance case", "href": "https://example.com" }
+  ],
+  "featured": false,
+  "order": 99,
+  "art": { "variant": "orbit", "colors": ["#0099ff", "#07070a"] },
+  "tr": {
+    "description": "Kartta görünen tek cümlelik özet. Kısa tutun.",
+    "services": ["Hizmet Bir", "Hizmet İki", "Hizmet Üç"],
+    "overview": [
+      "İlk paragraf: problem, brief, yola çıktığınız fikir.",
+      "İkinci paragraf: neyi tasarladınız, neyi teslim ettiniz ve neyi değiştirdi."
+    ],
+    "results": [
+      { "value": "+000%", "label": "bu sayının neyi ölçtüğü" },
+      { "value": "0×", "label": "bu sayının neyi ölçtüğü" }
+    ]
+  }
+}

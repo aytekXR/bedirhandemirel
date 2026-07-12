@@ -5,31 +5,27 @@
  */
 import Image from "next/image";
 import type { Project } from "@/lib/projects";
+import type { Dictionary } from "@/lib/dictionaries";
+import { localePath, type Lang } from "@/lib/i18n";
 import { Container, ArrowLink, Tag } from "@/components/ui";
-import {
-  Reveal,
-  RevealGroup,
-  RevealItem,
-  TextReveal,
-  ScaleReveal,
-  Parallax,
-} from "@/components/motion/primitives";
+import { Reveal, RevealGroup, RevealItem, TextReveal, ScaleReveal, Parallax } from "@/components/motion/primitives";
 
 /** "brand & digital"-style scope line, derived from the first service. */
 function deriveScope(services: string[]): string {
-  const first = services[0]?.split(" ")[0]?.toLowerCase() ?? "brand";
-  return first === "digital" ? "digital & brand" : `${first} & digital`;
+  return services.slice(0, 2).join(" & ").toLowerCase() || "—";
 }
 
-export function ProjectHero({ project }: { project: Project }) {
+export function ProjectHero({ project, lang, t }: { project: Project; lang: Lang; t: Dictionary }) {
   return (
     <header>
       <Container className="pt-28 md:pt-36">
         {/* back link + case-study meta */}
         <Reveal y={16} duration={0.7}>
           <div className="flex items-center justify-between gap-4">
-            <ArrowLink href="/#work">all work</ArrowLink>
-            <span className="meta-label">( case study — {project.year} )</span>
+            <ArrowLink href={localePath(lang, "/#work")}>{t.work.allWork}</ArrowLink>
+            <span className="meta-label">
+              ( {t.work.caseStudy} — {project.year} )
+            </span>
           </div>
         </Reveal>
 
@@ -50,15 +46,15 @@ export function ProjectHero({ project }: { project: Project }) {
           className="rule mt-12 grid grid-cols-2 gap-6 py-6 md:mt-16 md:grid-cols-4"
         >
           <RevealItem>
-            <p className="meta-label">( client )</p>
+            <p className="meta-label">( {t.work.client} )</p>
             <p className="mt-2 text-sm text-foreground md:text-base">{project.client}</p>
           </RevealItem>
           <RevealItem>
-            <p className="meta-label">( year )</p>
+            <p className="meta-label">( {t.work.year} )</p>
             <p className="mt-2 text-sm text-foreground md:text-base">{project.year}</p>
           </RevealItem>
           <RevealItem>
-            <p className="meta-label">( services )</p>
+            <p className="meta-label">( {t.work.services} )</p>
             <div className="mt-2 flex flex-wrap gap-1.5">
               {project.services.map((service) => (
                 <Tag key={service}>{service}</Tag>
@@ -66,10 +62,8 @@ export function ProjectHero({ project }: { project: Project }) {
             </div>
           </RevealItem>
           <RevealItem>
-            <p className="meta-label">( scope )</p>
-            <p className="mt-2 text-sm text-foreground md:text-base">
-              {deriveScope(project.services)}
-            </p>
+            <p className="meta-label">( {t.work.scope} )</p>
+            <p className="mt-2 text-sm text-foreground md:text-base">{deriveScope(project.services)}</p>
           </RevealItem>
         </RevealGroup>
       </Container>

@@ -1,14 +1,20 @@
 import type { MetadataRoute } from "next";
-import { getProjects } from "@/lib/projects";
+import { getProjectSlugs } from "@/lib/projects";
+import { LANGS, localePath } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
+/** Every page, in every language, with hreflang alternates for each pair. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    { url: site.url, changeFrequency: "monthly", priority: 1 },
-    ...getProjects().map((p) => ({
-      url: `${site.url}/work/${p.slug}`,
+  const paths = ["/", ...getProjectSlugs().map((slug) => `/work/${slug}`)];
+
+  return paths.flatMap((path) =>
+    LANGS.map((lang) => ({
+      url: `${site.url}${localePath(lang, path)}`,
       changeFrequency: "monthly" as const,
-      priority: 0.8,
+      priority: path === "/" ? 1 : 0.8,
+      alternates: {
+        languages: Object.fromEntries(LANGS.map((l) => [l, `${site.url}${localePath(l, path)}`])),
+      },
     })),
-  ];
+  );
 }

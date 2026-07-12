@@ -1,20 +1,26 @@
 /**
  * Contact — the closing moment. Full-bleed CTA marquee, then the email
  * address as an oversized display headline with an underline sweep on hover,
- * availability + location meta-labels, socials, and a short sign-off line.
+ * the availability badge + location, socials, and a short sign-off line.
+ *
+ * The availability badge lives HERE and nowhere else: it used to be duplicated
+ * at the very top of the hero, where it crowded the opening screen and could
+ * not be acted on.
+ *
  * Server component: all motion comes from the shared primitives; the hover
  * underline is pure CSS.
  */
-import { site } from "@/lib/site";
+import { site, siteLocation } from "@/lib/site";
+import type { Dictionary } from "@/lib/dictionaries";
 import { Container, Section, ArrowLink } from "@/components/ui";
 import { Reveal, RevealGroup, RevealItem, Marquee } from "@/components/motion/primitives";
 
 const MARQUEE_REPEATS = 4;
 
-export function Contact() {
+export function Contact({ t }: { t: Dictionary }) {
   return (
-    <Section id="contact" index={7} label="contact" bleed>
-      <h2 className="sr-only">Contact</h2>
+    <Section id="contact" index={7} label={t.contact.label} bleed>
+      <h2 className="sr-only">{t.contact.title}</h2>
 
       {/* full-bleed CTA strip — decorative texture, hidden from readers */}
       <div aria-hidden="true">
@@ -23,7 +29,7 @@ export function Contact() {
             {Array.from({ length: MARQUEE_REPEATS }).map((_, i) => (
               <span key={i} className="flex items-center">
                 <span className="display whitespace-nowrap px-6 text-4xl text-faint md:px-10 md:text-6xl">
-                  let&apos;s work together
+                  {t.contact.marquee}
                 </span>
                 <span className="text-3xl text-accent md:text-5xl">✺</span>
               </span>
@@ -35,7 +41,7 @@ export function Contact() {
       <Container>
         <div className="py-16 text-center md:py-24">
           <Reveal y={16} duration={0.7}>
-            <p className="meta-label">( have a project in mind? )</p>
+            <p className="meta-label">{t.contact.prompt}</p>
           </Reveal>
 
           <Reveal delay={0.1}>
@@ -56,9 +62,9 @@ export function Contact() {
             <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 md:mt-12">
               <p className="meta-label flex items-center gap-2">
                 <span className="inline-block size-1.5 rounded-full bg-accent" aria-hidden="true" />
-                {site.availability}
+                {t.contact.availability}
               </p>
-              <p className="meta-label">{site.location}</p>
+              <p className="meta-label">{siteLocation}</p>
             </div>
           </Reveal>
 
@@ -76,9 +82,7 @@ export function Contact() {
           </RevealGroup>
 
           <Reveal delay={0.2} className="mt-14 md:mt-20">
-            <p className="mx-auto max-w-md text-base text-muted md:text-lg">
-              tell me what you&apos;re building — I&apos;ll shape how people see it.
-            </p>
+            <p className="mx-auto max-w-md text-base text-muted md:text-lg">{t.contact.signoff}</p>
           </Reveal>
         </div>
       </Container>

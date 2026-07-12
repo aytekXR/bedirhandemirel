@@ -1,10 +1,13 @@
 import type { Metadata, Viewport } from "next";
+import { notFound } from "next/navigation";
 import { Inter, Space_Grotesk, Roboto_Mono, Instrument_Serif } from "next/font/google";
 import { site } from "@/lib/site";
+import { LANGS, isLang, localePath, otherLang, type Lang } from "@/lib/i18n";
+import { getDictionary } from "@/lib/dictionaries";
 import { MotionProvider } from "@/components/motion/primitives";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import "./globals.css";
+import "../globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space-grotesk", display: "swap" });
@@ -17,31 +20,58 @@ const instrumentSerif = Instrument_Serif({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
-  title: {
-    default: `${site.name} — ${site.role}`,
-    template: `%s — ${site.name}`,
-  },
-  description: site.tagline,
-  keywords: ["graphic designer", "brand identity", "art direction", "packaging design", "Istanbul", site.name],
-  openGraph: {
-    title: `${site.name} — ${site.role}`,
-    description: site.tagline,
-    url: site.url,
-    siteName: site.name,
-    images: [{ url: "/og.png", width: 1600, height: 840, alt: `${site.name} — portfolio` }],
-    locale: "en_US",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${site.name} — ${site.role}`,
-    description: site.tagline,
-    images: ["/og.png"],
-  },
-  robots: { index: true, follow: true },
-};
+interface LayoutProps {
+  children: React.ReactNode;
+  params: Promise<{ lang: string }>;
+}
+
+/** Both languages are pre-rendered at build time; nothing else is routable. */
+export function generateStaticParams() {
+  return LANGS.map((lang) => ({ lang }));
+}
+
+export const dynamicParams = false;
+
+export async function generateMetadata({ params }: LayoutProps): Promise<Metadata> {
+  const { lang } = await params;
+  if (!isLang(lang)) return {};
+  const t = getDictionary(lang);
+  const other = otherLang(lang);
+
+  return {
+    metadataBase: new URL(site.url),
+    title: {
+      default: `${site.name} — ${t.meta.role}`,
+      template: `%s — ${site.name}`,
+    },
+    description: t.meta.tagline,
+    keywords: [...t.meta.keywords, site.name],
+    // Each language has exactly one address, and each points at the other.
+    alternates: {
+      canonical: localePath(lang, "/"),
+      languages: {
+        [lang]: localePath(lang, "/"),
+        [other]: localePath(other, "/"),
+      },
+    },
+    openGraph: {
+      title: `${site.name} — ${t.meta.role}`,
+      description: t.meta.tagline,
+      url: localePath(lang, "/"),
+      siteName: site.name,
+      images: [{ url: "/og.png", width: 1600, height: 840, alt: `${site.name} — ${t.meta.ogAlt}` }],
+      locale: lang === "tr" ? "tr_TR" : "en_US",
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${site.name} — ${t.meta.role}`,
+      description: t.meta.tagline,
+      images: ["/og.png"],
+    },
+    robots: { index: true, follow: true },
+  };
+}
 
 /** Browser-chrome colors — must stay in sync with --background in app/globals.css. */
 const THEME_COLOR = { dark: "#0a0a0b", light: "#f4f3ef" } as const;
@@ -65,22 +95,33 @@ export const viewport: Viewport = {
  */
 const themeInit = `(function(){var t="dark";try{t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.classList.remove("dark","light");document.documentElement.classList.add(t)}catch(e){t="dark";document.documentElement.classList.add("dark")}try{var m=document.querySelector('meta[name="theme-color"]');if(!m){m=document.createElement("meta");m.setAttribute("name","theme-color");document.head.appendChild(m)}m.setAttribute("content",t==="light"?"${THEME_COLOR.light}":"${THEME_COLOR.dark}")}catch(e){}})()`;
 
-const personJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: site.name,
-  jobTitle: site.role,
-  url: site.url,
-  email: site.email,
-  address: { "@type": "PostalAddress", addressLocality: "Istanbul", addressCountry: "TR" },
-  sameAs: site.socials.map((s) => s.href),
-};
+function personJsonLd(lang: Lang) {
+  const t = getDictionary(lang);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: site.name,
+    jobTitle: t.meta.role,
+    url: site.url,
+    email: site.email,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: site.city,
+      addressCountry: "TR",
+    },
+    sameAs: site.socials.map((s) => s.href),
+  };
+}
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children, params }: LayoutProps) {
+  const { lang } = await params;
+  if (!isLang(lang)) notFound();
+  const t = getDictionary(lang);
+
   return (
     // default to dark; the inline script corrects before paint (class swap is expected)
     <html
-      lang="en"
+      lang={lang}
       className={`dark ${inter.variable} ${spaceGrotesk.variable} ${robotoMono.variable} ${instrumentSerif.variable}`}
       suppressHydrationWarning
     >
@@ -89,18 +130,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script id="theme-init" dangerouslySetInnerHTML={{ __html: themeInit }} />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd(lang)) }}
         />
         <MotionProvider>
           <a
             href="#main"
             className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-contrast"
           >
-            Skip to content
+            {t.a11y.skip}
           </a>
-          <Header />
+          <Header lang={lang} t={t} />
           <main id="main">{children}</main>
-          <Footer />
+          <Footer t={t} />
         </MotionProvider>
       </body>
     </html>

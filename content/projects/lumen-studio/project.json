@@ -12,7 +12,24 @@
     { "value": "+3.1min", "label": "average session length after relaunch" },
     { "value": "2", "label": "industry award shortlists in year one" }
   ],
+  "tools": ["Figma", "Photoshop", "After Effects", "Blender"],
+  "links": [
+    { "label": "Live site", "href": "https://example.com" },
+    { "label": "Behance case", "href": "https://example.com" }
+  ],
   "featured": true,
   "order": 4,
-  "art": { "variant": "gradient", "colors": ["#8ab4ff", "#08080c"] }
+  "art": { "variant": "gradient", "colors": ["#8ab4ff", "#08080c"] },
+  "tr": {
+    "description": "Arayüzün ışık gibi davrandığı bir mimari aydınlatma stüdyosu portfolyo sitesi.",
+    "services": ["Web Tasarımı", "Arayüz ve Kullanıcı Deneyimi", "Geliştirme Yönetimi"],
+    "overview": [
+      "Lumen, müzeler ve kamusal alanlar için aydınlatma tasarlıyor; içine girene kadar görünmeyen bir iş. Sitelerinin bu atmosferi ekranda elle tutulur kılması gerekiyordu. Karanlığın üzerine kurulu bir arayüz tasarladık: projeler siyaha yakın bir tuvalden yavaşça beliriyor, üzerine gelindiğinde ışık bir dimmer açılıyormuş gibi büyüyor, vaka çalışmaları tamamlanmış mekânda yürüyormuşsunuz gibi akıyor.",
+      "Fotoğraf retuşunun sanat yönetimini yaptık, etkileşim spesifikasyonunu hızlanma eğrilerine kadar tanımladık ve lansmana kadar geliştiricileriyle birlikte çalıştık."
+    ],
+    "results": [
+      { "value": "+3.1min", "label": "yeniden lansman sonrası ortalama oturum süresi" },
+      { "value": "2", "label": "ilk yılda sektör ödülü kısa listesi" }
+    ]
+  }
 }

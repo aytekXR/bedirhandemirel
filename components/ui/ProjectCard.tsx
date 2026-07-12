@@ -10,11 +10,27 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/lib/projects";
+import type { Dictionary } from "@/lib/dictionaries";
+import { localePath, type Lang } from "@/lib/i18n";
 import { EASE } from "@/components/motion/primitives";
 
-export function ProjectCard({ project, priority = false }: { project: Project; priority?: boolean }) {
+export function ProjectCard({
+  project,
+  lang,
+  t,
+  priority = false,
+}: {
+  project: Project;
+  lang: Lang;
+  t: Dictionary;
+  priority?: boolean;
+}) {
   return (
-    <Link href={`/work/${project.slug}`} className="group block" aria-label={`${project.title} — view project`}>
+    <Link
+      href={localePath(lang, `/work/${project.slug}`)}
+      className="group block"
+      aria-label={`${project.title} — ${t.work.viewProject}`}
+    >
       <motion.div
         className="relative overflow-hidden bg-panel"
         whileHover="hover"

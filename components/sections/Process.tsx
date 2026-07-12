@@ -1,74 +1,32 @@
 /**
  * Process — how a project moves from first call to launch. Four numbered
  * full-width rows; hovering a row tints the title and swaps the mono index
- * into the serif accent (pure CSS group-hover, no JS).
+ * into the serif accent (pure CSS group-hover, no JS). The steps themselves
+ * are copy, so they live in lib/dictionaries/{en,tr}.ts.
  */
-import { Section, Tag } from "@/components/ui";
+import type { Dictionary } from "@/lib/dictionaries";
+import { Section, Tag, renderAccent } from "@/components/ui";
 import { Reveal, RevealGroup, RevealItem, TextReveal } from "@/components/motion/primitives";
 import { pad } from "@/lib/utils";
 
-interface ProcessStep {
-  /** One lowercase display word. */
-  title: string;
-  description: string;
-  /** 2–3 mono deliverable tags. */
-  deliverables: string[];
-}
-
-const STEPS: ProcessStep[] = [
-  {
-    title: "discover",
-    description:
-      "I start inside the brand — audit, conversations, competitors, ambitions. The brief gets sharper before anything gets drawn.",
-    deliverables: ["audit", "research", "brief"],
-  },
-  {
-    title: "define",
-    description:
-      "Findings become a point of view: strategy, creative direction and moodboards we sign off together before design begins.",
-    deliverables: ["strategy", "direction", "moodboards"],
-  },
-  {
-    title: "design",
-    description:
-      "The identity system takes shape — logo, type, color, layout. I iterate in the open, so nothing lands as a surprise.",
-    deliverables: ["identity", "systems", "iteration"],
-  },
-  {
-    title: "deliver",
-    description:
-      "Everything you need to launch and stay consistent: guidelines, assets in every format, support while it goes live.",
-    deliverables: ["guidelines", "assets", "launch"],
-  },
-];
-
-export function Process() {
+export function Process({ t }: { t: Dictionary }) {
   return (
-    <Section id="process" index={5} label="process">
+    <Section id="process" index={5} label={t.process.label}>
       {/* intro — display headline + short supporting line */}
       <div className="grid grid-cols-1 gap-y-8 md:grid-cols-12 md:gap-x-6">
         <TextReveal
           as="h2"
           className="display text-4xl md:col-span-8 md:text-6xl"
-          lines={[
-            "clear steps,",
-            <span key="accent" className="accent-serif text-accent">
-              no guesswork.
-            </span>,
-          ]}
+          lines={t.process.headline.map(renderAccent)}
         />
         <Reveal delay={0.2} className="md:col-span-4 md:self-end">
-          <p className="text-base text-muted md:text-lg">
-            Every project runs through the same four steps — sized to the
-            work, never skipped. You always know where we are and what ships
-            next.
-          </p>
+          <p className="text-base text-muted md:text-lg">{t.process.blurb}</p>
         </Reveal>
       </div>
 
       {/* the four steps */}
       <RevealGroup className="mt-14 md:mt-20" stagger={0.08}>
-        {STEPS.map((step, i) => (
+        {t.process.steps.map((step, i) => (
           <RevealItem key={step.title} className="group rule">
             <div className="grid grid-cols-1 gap-y-4 py-8 md:grid-cols-12 md:gap-x-6 md:gap-y-0 md:py-10">
               {/* index — mono by default, serif accent on row hover */}

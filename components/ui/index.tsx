@@ -6,11 +6,36 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { cn, pad } from "@/lib/utils";
 import { Reveal } from "@/components/motion/primitives";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 
 /** Page-width wrapper — one max-width for the entire site. */
 export function Container({ children, className }: { children: ReactNode; className?: string }) {
   return <div className={cn("mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12", className)}>{children}</div>;
+}
+
+/**
+ * Dictionary strings mark their serif-accent words with curly braces:
+ *   "makes {brands}"  ->  makes <span class="accent-serif text-accent">brands</span>
+ * This keeps the copy in lib/dictionaries/*.ts as plain, translatable strings
+ * (which also means they can cross the server/client boundary) instead of JSX.
+ */
+export function renderAccent(line: string): ReactNode {
+  const parts = line.split(/\{([^}]*)\}/g);
+  return parts.map((part, i) =>
+    // odd indexes are what was inside the braces
+    i % 2 === 1 ? (
+      <span key={i} className="accent-serif text-accent">
+        {part}
+      </span>
+    ) : (
+      <Fragment key={i}>{part}</Fragment>
+    ),
+  );
+}
+
+/** Substitute {placeholders} in a dictionary string: fill("( {total} )", { total: 8 }). */
+export function fill(template: string, values: Record<string, string | number>): string {
+  return template.replace(/\{(\w+)\}/g, (match, key) => (key in values ? String(values[key]) : match));
 }
 
 /**

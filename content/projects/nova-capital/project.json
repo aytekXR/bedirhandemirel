@@ -12,7 +12,24 @@
     { "value": "$1.2M", "label": "seed round closed within eight weeks" },
     { "value": "12", "label": "partner meetings booked off the cold deck" }
   ],
+  "tools": ["Figma", "Adobe Illustrator", "InDesign", "Keynote"],
+  "links": [
+    { "label": "Live site", "href": "https://example.com" },
+    { "label": "Behance case", "href": "https://example.com" }
+  ],
   "featured": true,
   "order": 2,
-  "art": { "variant": "bars", "colors": ["#e8e6df", "#0d0d10"] }
+  "art": { "variant": "bars", "colors": ["#e8e6df", "#0d0d10"] },
+  "tr": {
+    "description": "Yoğun bir fintek tezini, yatırımcıların başkasına anlatabileceği bir hikâyeye çeviren sunum.",
+    "services": ["Yatırımcı Sunumu", "Görsel Hikâye Anlatımı", "Marka Stratejisi"],
+    "overview": [
+      "Nova'nın kurucularında ivme vardı, keskin bir tez vardı ve kimsenin takip edemediği kırk slayt vardı. Anlatıyı sıfırdan kurduk: her slaytta tek bir fikir, sayıları kaçınılmaz hissettiren bir veri görselleştirme dili ve gürültülü bir odada olgunluk sinyali veren, kendini tutan editoryal bir düzen.",
+      "Sunumun ötesinde küçük bir marka sistemi teslim ettik — kelime markası, grafik kütüphanesi, doküman şablonları — böylece yatırımcının gördüğü her temas noktası aynı sakin özgüvenle konuşuyor."
+    ],
+    "results": [
+      { "value": "$1.2M", "label": "sekiz hafta içinde kapanan tohum yatırım turu" },
+      { "value": "12", "label": "soğuk sunumla alınan yatırımcı toplantısı" }
+    ]
+  }
 }

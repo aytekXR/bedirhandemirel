@@ -1,20 +1,23 @@
 "use client";
 
 /**
- * Fixed site header: wordmark, desktop anchor nav, clock, theme toggle and
- * a burger that opens a fullscreen menu overlay (staggered oversized links,
- * serif-italic hover swap) — the signature interaction of the site.
+ * Fixed site header: wordmark, desktop anchor nav, clock, language switch,
+ * theme toggle and a burger that opens a fullscreen menu overlay (staggered
+ * oversized links, serif-italic hover swap) — the signature interaction.
  */
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { site } from "@/lib/site";
+import type { Dictionary } from "@/lib/dictionaries";
+import { localePath, type Lang } from "@/lib/i18n";
 import { EASE } from "@/components/motion/primitives";
 import { ThemeToggle } from "./ThemeToggle";
 import { LocalTime } from "./LocalTime";
+import { LangToggle } from "./LangToggle";
 
-export function Header() {
+export function Header({ lang, t }: { lang: Lang; t: Dictionary }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const reduced = useReducedMotion();
@@ -46,9 +49,7 @@ export function Header() {
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key !== "Tab") return;
-      const focusables = Array.from(
-        overlay.querySelectorAll<HTMLElement>("a[href], button"),
-      );
+      const focusables = Array.from(overlay.querySelectorAll<HTMLElement>("a[href], button"));
       const first = focusables[0];
       const last = focusables[focusables.length - 1];
       if (!first || !last) return;
@@ -78,15 +79,15 @@ export function Header() {
       <header className="fixed inset-x-0 top-0 z-[70]">
         <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between px-5 py-4 sm:px-8 lg:px-12">
           <Link
-            href="/"
+            href={localePath(lang, "/")}
             className="group relative z-[70] flex items-baseline gap-2 font-display text-sm font-medium tracking-tight"
-            aria-label={`${site.name} — home`}
+            aria-label={`${site.name} — ${t.a11y.home}`}
           >
             <span className="rounded-full bg-background/70 px-3 py-1.5 backdrop-blur-md transition-colors group-hover:text-accent">
               {site.name.toLowerCase()}
               <span className="text-accent">.</span>
             </span>
-            <span className="meta-label hidden md:inline">( {site.role.toLowerCase()} )</span>
+            <span className="meta-label hidden md:inline">( {t.meta.role.toLocaleLowerCase(lang)} )</span>
           </Link>
 
           <div className="flex items-center gap-3 sm:gap-5">
@@ -99,11 +100,14 @@ export function Header() {
               aria-hidden={open}
               inert={open}
             >
-              <nav aria-label="Primary" className="hidden items-center gap-6 rounded-full bg-background/70 px-5 py-2 backdrop-blur-md lg:flex">
-                {site.nav.map((item) => (
+              <nav
+                aria-label={t.a11y.primaryNav}
+                className="hidden items-center gap-6 rounded-full bg-background/70 px-5 py-2 backdrop-blur-md lg:flex"
+              >
+                {t.nav.map((item) => (
                   <Link
                     key={item.href}
-                    href={item.href}
+                    href={localePath(lang, item.href)}
                     className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-muted transition-colors hover:text-accent"
                   >
                     {item.label}
@@ -111,7 +115,8 @@ export function Header() {
                 ))}
               </nav>
               <LocalTime className="hidden sm:block" />
-              <ThemeToggle />
+              <LangToggle lang={lang} t={t} />
+              <ThemeToggle t={t} />
             </div>
             <button
               ref={burgerRef}
@@ -119,7 +124,7 @@ export function Header() {
               onClick={() => setOpen((v) => !v)}
               aria-expanded={open}
               aria-controls="site-menu"
-              aria-label={open ? "Close menu" : "Open menu"}
+              aria-label={open ? t.a11y.closeMenu : t.a11y.openMenu}
               className="relative grid size-9 place-items-center rounded-full border border-line transition-colors hover:border-accent"
             >
               <span className="relative block h-2.5 w-4" aria-hidden="true">
@@ -147,7 +152,7 @@ export function Header() {
             id="site-menu"
             role="dialog"
             aria-modal="true"
-            aria-label="Site menu"
+            aria-label={t.a11y.menu}
             tabIndex={-1}
             // framer only auto-reduces transforms/layout, never clip-path — so the wipe
             // has to be swapped for a plain fade by hand when the user asks for less motion
@@ -164,15 +169,15 @@ export function Header() {
               onClick={() => setOpen(false)}
               className="sr-only focus:not-sr-only focus:absolute focus:left-5 focus:top-20 focus:rounded-full focus:border focus:border-line focus:bg-panel focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:uppercase focus:tracking-[0.14em] focus:text-foreground sm:focus:left-8 lg:focus:left-12"
             >
-              Close menu
+              {t.a11y.closeMenu}
             </button>
             {/* my-auto centers the menu when it fits and collapses to 0 when it doesn't,
                 so a short viewport top-aligns the content and scrolls instead of clipping it */}
             <div className="mx-auto my-auto w-full max-w-[1440px] px-5 py-24 sm:px-8 lg:px-12">
-              <p className="meta-label mb-8">( menu )</p>
-              <nav aria-label="Menu">
+              <p className="meta-label mb-8">( {t.a11y.menu} )</p>
+              <nav aria-label={t.a11y.menu}>
                 <ul>
-                  {site.nav.map((item, i) => (
+                  {t.nav.map((item, i) => (
                     <motion.li
                       key={item.href}
                       initial={{ y: 48, opacity: 0 }}
@@ -181,13 +186,15 @@ export function Header() {
                       className="border-b border-line"
                     >
                       <Link
-                        href={item.href}
+                        href={localePath(lang, item.href)}
                         onClick={() => setOpen(false)}
                         className="group flex items-baseline justify-between py-4 md:py-5"
                       >
                         <span className="display text-4xl transition-colors duration-300 group-hover:text-accent sm:text-6xl md:text-7xl">
-                          <span className="group-hover:hidden">{item.label.toLowerCase()}</span>
-                          <span className="accent-serif hidden group-hover:inline">{item.label.toLowerCase()}</span>
+                          <span className="group-hover:hidden">{item.label.toLocaleLowerCase(lang)}</span>
+                          <span className="accent-serif hidden group-hover:inline">
+                            {item.label.toLocaleLowerCase(lang)}
+                          </span>
                         </span>
                         <span className="meta-label" aria-hidden="true">
                           0{i + 1}

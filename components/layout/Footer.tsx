@@ -8,6 +8,7 @@
 import { ArrowUp } from "lucide-react";
 import { Container } from "@/components/ui";
 import { site } from "@/lib/site";
+import type { Dictionary } from "@/lib/dictionaries";
 import { LocalTime } from "./LocalTime";
 
 /**
@@ -19,12 +20,12 @@ import { LocalTime } from "./LocalTime";
  */
 const YEAR = new Date().getFullYear();
 
-export function Footer() {
+export function Footer({ t }: { t: Dictionary }) {
   return (
     <footer className="rule">
       <Container className="flex flex-col gap-6 py-8 md:flex-row md:items-center md:justify-between">
         <p className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-muted">
-          ©{YEAR} {site.name} — all rights reserved
+          ©{YEAR} {site.name} — {t.footer.rights}
         </p>
 
         <div className="flex items-center gap-5">
@@ -51,7 +52,7 @@ export function Footer() {
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0 })}
-            aria-label="Back to top"
+            aria-label={t.a11y.backToTop}
             className="group grid size-9 place-items-center rounded-full border border-line transition-colors hover:border-accent hover:text-accent"
           >
             <ArrowUp aria-hidden="true" className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5" />

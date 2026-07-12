@@ -8,7 +8,30 @@
     "Terra sells vegetables with the dirt still on them, and their packaging needed the same honesty. We built the identity on unbleached materials, a single earthy ink, and a typographic voice that reads like a farmer's handwriting formalised. Every label states the farm, the harvest week and nothing else.",
     "The full range — produce bands, delivery boxes, market signage — prints on compostable stock without compromising shelf presence."
   ],
+  "results": [
+    { "value": "100%", "label": "of the range printed on compostable stock" },
+    { "value": "−38%", "label": "packaging material per delivery box" },
+    { "value": "+51%", "label": "repeat orders in the first season" }
+  ],
+  "tools": ["Adobe Illustrator", "InDesign", "Photoshop", "Procreate"],
+  "links": [
+    { "label": "Live site", "href": "https://example.com" },
+    { "label": "Behance case", "href": "https://example.com" }
+  ],
   "featured": false,
   "order": 7,
-  "art": { "variant": "waves", "colors": ["#9dc94b", "#101704"] }
+  "art": { "variant": "waves", "colors": ["#9dc94b", "#101704"] },
+  "tr": {
+    "description": "Organik bir manav için topraktan rafa ambalaj — dürüst, dokunsal ve kompostlanabilir.",
+    "services": ["Ambalaj", "Marka Kimliği"],
+    "overview": [
+      "Terra, sebzeleri toprağı üzerindeyken satıyor; ambalajının da aynı dürüstlüğü taşıması gerekiyordu. Kimliği ağartılmamış malzemeler, tek bir toprak tonu mürekkep ve bir çiftçinin el yazısının kurallı hâli gibi okunan bir tipografik ses üzerine kurduk. Her etikette yalnızca çiftliğin adı ve hasat haftası yazıyor; başka hiçbir şey yok.",
+      "Serinin tamamı — ürün bantları, teslimat kutuları, pazar tabelaları — raf gücünden ödün vermeden kompostlanabilir malzemeye basılıyor."
+    ],
+    "results": [
+      { "value": "100%", "label": "kompostlanabilir malzemeye basılan ürün serisi" },
+      { "value": "−38%", "label": "teslimat kutusu başına ambalaj malzemesi" },
+      { "value": "+51%", "label": "ilk sezonda tekrar eden sipariş" }
+    ]
+  }
 }

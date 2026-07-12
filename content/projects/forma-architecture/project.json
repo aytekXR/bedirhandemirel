@@ -8,7 +8,28 @@
     "Forma's partners wanted stationery that a client could hold and immediately understand how the studio thinks. We derived the whole identity from their working tool — the structural grid — and let it organize every deliverable: business cards scored like floor plans, project booklets with exposed binding, and a wordmark whose counters align to the same module.",
     "Restraint was the brief: two colors, one typeface family, and a paper stock system that does the talking."
   ],
+  "results": [
+    { "value": "1", "label": "grid module behind every deliverable" },
+    { "value": "+40%", "label": "competition shortlist rate with the new portfolio" }
+  ],
+  "tools": ["Adobe InDesign", "Adobe Illustrator", "Glyphs", "Figma"],
+  "links": [
+    { "label": "Live site", "href": "https://example.com" },
+    { "label": "Behance case", "href": "https://example.com" }
+  ],
   "featured": false,
   "order": 5,
-  "art": { "variant": "grid", "colors": ["#d6d4cc", "#101012"] }
+  "art": { "variant": "grid", "colors": ["#d6d4cc", "#101012"] },
+  "tr": {
+    "description": "Kağıda şantiye gibi yaklaşan bir mimarlık ofisi için gridden doğan bir kimlik.",
+    "services": ["Marka Kimliği", "Basılı Tasarım"],
+    "overview": [
+      "Forma'nın ortakları, müşterinin eline aldığı anda stüdyonun nasıl düşündüğünü anlatan bir kırtasiye seti istiyordu. Kimliğin tamamını onların çalışma aracından — taşıyıcı gridden — türettik ve her üretimi bu grid örgütledi: kat planı gibi bıçak izi alan kartvizitler, dikişi açıkta bırakılmış proje kitapçıkları ve harf boşlukları aynı modüle oturan bir kelime markası.",
+      "Brief tek kelimeydi: kısıtlılık. İki renk, tek bir yazı karakteri ailesi ve asıl konuşmayı yapan bir kağıt sistemi."
+    ],
+    "results": [
+      { "value": "1", "label": "tüm üretimlerin arkasındaki tek grid modülü" },
+      { "value": "+40%", "label": "yeni portfolyoyla yarışma kısa liste oranı" }
+    ]
+  }
 }

@@ -12,7 +12,24 @@
     { "value": "+64%", "label": "retail shelf sell-through in six months" },
     { "value": "2.4×", "label": "subscription sign-ups after relaunch" }
   ],
+  "tools": ["Adobe Illustrator", "Photoshop", "InDesign", "Procreate"],
+  "links": [
+    { "label": "Live site", "href": "https://example.com" },
+    { "label": "Behance case", "href": "https://example.com" }
+  ],
   "featured": true,
   "order": 3,
-  "art": { "variant": "waves", "colors": ["#e2725b", "#160b07"] }
+  "art": { "variant": "waves", "colors": ["#e2725b", "#160b07"] },
+  "tr": {
+    "description": "Her demleme için bir manzara: seyahat defteri gibi okunan tek kökenli kahve ambalajı.",
+    "services": ["Ambalaj", "Marka Kimliği", "İllüstrasyon"],
+    "overview": [
+      "Atlas çekirdeklerini üç kıtadaki küçük çiftliklerden alıyor; ama raftaki görüntüsü 'sıradan market kahvesi' diyordu. Her paketi geldiği yerden gönderilmiş bir kartpostala dönüştürdük: elle çizilmiş hissi veren bir illüstrasyon sistemi, pasaport damgası gibi yerleşen rakım ve tat notları, müdavimlerin aradığı demlemeyi uzaktan seçmesini sağlayan bir renk kodu.",
+      "Kimlik; kafe menülerine, abonelik kutusunun açılış anına ve müşterilerin gerçekten cüzdanında taşıdığı damga biriktirmeli sadakat kartına kadar uzanıyor."
+    ],
+    "results": [
+      { "value": "+64%", "label": "altı ayda raf satış oranı" },
+      { "value": "2.4×", "label": "yeniden lansman sonrası abonelik kaydı" }
+    ]
+  }
 }

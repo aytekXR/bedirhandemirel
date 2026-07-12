@@ -7,8 +7,9 @@
  */
 import { useCallback, useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
+import type { Dictionary } from "@/lib/dictionaries";
 
-export function ThemeToggle({ className }: { className?: string }) {
+export function ThemeToggle({ t, className }: { t: Dictionary; className?: string }) {
   // Rendered identically on server and first client paint; real state after mount.
   const [theme, setTheme] = useState<"dark" | "light" | null>(null);
 
@@ -32,7 +33,7 @@ export function ThemeToggle({ className }: { className?: string }) {
     <button
       type="button"
       onClick={toggle}
-      aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
+      aria-label={theme === "light" ? t.a11y.toDark : t.a11y.toLight}
       className={`grid size-9 place-items-center rounded-full border border-line text-foreground transition-colors hover:border-accent hover:text-accent ${className ?? ""}`}
     >
       {/* both icons rendered; CSS picks the visible one — no hydration flicker */}

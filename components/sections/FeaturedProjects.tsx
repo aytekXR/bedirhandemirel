@@ -8,28 +8,32 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/lib/projects";
-import { ArrowLink, Section, Tag } from "@/components/ui";
+import type { Dictionary } from "@/lib/dictionaries";
+import { localePath, type Lang } from "@/lib/i18n";
+import { ArrowLink, Section, Tag, renderAccent } from "@/components/ui";
 import { Reveal, ScaleReveal, TextReveal } from "@/components/motion/primitives";
 import { cn, pad } from "@/lib/utils";
 
-export function FeaturedProjects({ projects }: { projects: Project[] }) {
+export function FeaturedProjects({
+  projects,
+  lang,
+  t,
+}: {
+  projects: Project[];
+  lang: Lang;
+  t: Dictionary;
+}) {
   return (
-    <Section id="work" index={3} label="featured work">
+    <Section id="work" index={3} label={t.featured.label}>
       {/* intro row */}
       <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <TextReveal
           as="h2"
           className="display text-4xl md:text-6xl"
-          lines={[
-            <>
-              selected <span className="accent-serif text-accent">work</span>
-            </>,
-          ]}
+          lines={t.featured.headline.map(renderAccent)}
         />
         <Reveal delay={0.15} y={20} className="md:max-w-sm md:pb-1">
-          <p className="text-base text-muted md:text-lg">
-            Identity, packaging and digital — built end to end, from first sketch to launch day.
-          </p>
+          <p className="text-base text-muted md:text-lg">{t.featured.blurb}</p>
         </Reveal>
       </div>
 
@@ -40,8 +44,8 @@ export function FeaturedProjects({ projects }: { projects: Project[] }) {
           return (
             <Link
               key={project.slug}
-              href={`/work/${project.slug}`}
-              aria-label={`${project.title} — view case study`}
+              href={localePath(lang, `/work/${project.slug}`)}
+              aria-label={`${project.title} — ${t.work.viewProject}`}
               className="group grid grid-cols-1 items-center gap-x-6 gap-y-8 md:grid-cols-12"
             >
               <ScaleReveal className={cn("md:col-span-7", flipped && "md:order-2")}>
@@ -80,7 +84,7 @@ export function FeaturedProjects({ projects }: { projects: Project[] }) {
                 </div>
                 {/* styled like ArrowLink — a span, because the row is already the anchor */}
                 <span className="mt-8 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-foreground transition-colors duration-300 group-hover:text-accent">
-                  view case
+                  {t.featured.viewCase}
                   <ArrowUpRight
                     aria-hidden="true"
                     className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
@@ -93,7 +97,7 @@ export function FeaturedProjects({ projects }: { projects: Project[] }) {
       </div>
 
       <Reveal className="mt-20 flex justify-center md:mt-28">
-        <ArrowLink href="/#gallery">more work below</ArrowLink>
+        <ArrowLink href={localePath(lang, "/#gallery")}>{t.featured.more}</ArrowLink>
       </Reveal>
     </Section>
   );

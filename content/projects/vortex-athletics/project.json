@@ -13,7 +13,25 @@
     { "value": "48h", "label": "first product drop sold out" },
     { "value": "3×", "label": "growth in newsletter subscribers" }
   ],
+  "tools": ["Adobe Illustrator", "Photoshop", "After Effects", "Cinema 4D"],
+  "links": [
+    { "label": "Live site", "href": "https://example.com" },
+    { "label": "Behance case", "href": "https://example.com" }
+  ],
   "featured": true,
   "order": 1,
-  "art": { "variant": "orbit", "colors": ["#0099ff", "#07070a"] }
+  "art": { "variant": "orbit", "colors": ["#0099ff", "#07070a"] },
+  "tr": {
+    "description": "Hareketin kendisi üzerine kurulmuş, iddialı bir spor giyim markası için kinetik bir kimlik sistemi.",
+    "services": ["Marka Kimliği", "Sanat Yönetimi", "Sosyal Medya Kampanyası"],
+    "overview": [
+      "Vortex bize, yüz yıllık başlangıç avantajı olan devlerle yarışan küçük bir performans giyim girişimi olarak geldi. Brief netti: bağırmadan, odadaki en hızlı şey gibi görünmek. Kimliği tek bir fikrin etrafında kurduk — yakalanmış ivme — ve bunu sarmal bir monogram, yüksek kontrastlı bir yazı karakteri eşleşmesi ve sporcuyu her zaman hareketin ortasında yakalayan bir fotoğraf yönetimiyle anlattık.",
+      "Sistemin, dokuma etiketten stadyum brandasına kadar her yerde ayakta kalması gerekiyordu. Eksiksiz bir kimlik seti, ambalaj ve koleksiyon lansmanı şablonlarının yanı sıra; ekiplerinin markayı bozmadan hareketlendirebilmesi için hareket ilkeleri teslim ettik."
+    ],
+    "results": [
+      { "value": "+180%", "label": "ilk 90 günde sosyal medya etkileşimi" },
+      { "value": "48h", "label": "ilk ürün lansmanının tükenme süresi" },
+      { "value": "3×", "label": "bülten abonesi artışı" }
+    ]
+  }
 }

@@ -1,0 +1,62 @@
+# Bedirhan Demirel portfolio — systemd unit for the nginx + private-loopback model.
+#
+# ADDITIVE. This does NOT replace deploy/bedirhan-portfolio.service (the Caddy-era
+# unit that binds -H 0.0.0.0). It is the unit for the MIGRATED topology, where
+# the edge is nginx running on the HOST instead of the containerised shared Caddy.
+#
+# THE ONE MEANINGFUL DIFFERENCE from the old unit: the bind host.
+#   old (Caddy):  next start -p 3200 -H 0.0.0.0     (public — Caddy is in a
+#                 container and can only reach the app via the host PUBLIC IP,
+#                 so :3200 was internet-reachable and needed a firewall)
+#   new (nginx):  next start -p 3200 -H 127.0.0.1   (PRIVATE — nginx is on the
+#                 host and reaches loopback directly; :3200 is unreachable from
+#                 the internet by construction, no firewall band-aid needed)
+# The PORT stays 3200 to minimise change; only the interface narrows.
+#
+# Run ONE of these two units at a time — both bind :3200 and would collide.
+# The cutover (stop Caddy unit / disable it, enable this one) is owner-run; see
+# deploy/MIGRATION.md. Rollback is symmetric: stop this, start the old unit.
+#
+# NO EnvironmentFile: this site has no env vars, no database, no secrets. The
+# public URL is hardcoded in lib/site.ts and baked into .next at build time.
+#
+# CRITICAL — node lives under nvm (/home/aytek/.local/bin/node), NOT on systemd's
+# default PATH. The `next` shim is `#!/usr/bin/env node`, so the Environment=PATH
+# line below is required or the unit fails with "env: node: No such file...".
+#
+# Install (👤 owner, sudo — full runbook in deploy/MIGRATION.md):
+#   sudo cp deploy/bedirhan-portfolio.nginx.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now bedirhan-portfolio-nginx
+#   curl -fsSI http://127.0.0.1:3200/ | head -1        # expect HTTP/1.1 200 OK
+#   # then publish via nginx and cut :443 over — see MIGRATION.md.
+
+[Unit]
+Description=Bedirhan Demirel portfolio (next start :3200, private loopback, behind host nginx)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=aytek
+WorkingDirectory=/home/aytek/repo/bedo
+# nvm node is not on the systemd default PATH; prepend the user's bin dir so the
+# `#!/usr/bin/env node` shebang in node_modules/.bin/next resolves.
+Environment=PATH=/home/aytek/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# -H 127.0.0.1: bind PRIVATE loopback only. nginx on the host proxies to it;
+# the app is not reachable from the internet. This is the security fix.
+ExecStart=/home/aytek/repo/bedo/node_modules/.bin/next start -p 3200 -H 127.0.0.1
+Restart=on-failure
+RestartSec=5
+# Hardening (same posture as the old unit). ProtectHome=read-only (not =true)
+# because WorkingDirectory + node live under /home; ReadWritePaths re-grants
+# write for the Next data cache (.next/cache). If `next start` ever fails to
+# write its cache, relax this.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=true
+ReadWritePaths=/home/aytek/repo/bedo
+
+[Install]
+WantedBy=multi-user.target

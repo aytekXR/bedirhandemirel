@@ -35,6 +35,11 @@
 Description=Bedirhan Demirel portfolio (next start :3200, private loopback, behind host nginx)
 After=network-online.target
 Wants=network-online.target
+# Both units bind :3200; Conflicts makes systemd stop the old Caddy-era unit
+# automatically when this one starts, so the two can never double-bind the port
+# (parity with brier-web-nginx.service). `systemctl enable --now` this unit and
+# the old bedirhan-portfolio.service is stopped for you.
+Conflicts=bedirhan-portfolio.service
 
 [Service]
 Type=simple

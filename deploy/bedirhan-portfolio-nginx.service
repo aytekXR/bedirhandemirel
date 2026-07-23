@@ -1,0 +1,53 @@
+# Bedirhan Demirel portfolio — systemd unit (production, nginx + private-loopback model).
+#
+# This is THE unit for this site. Host nginx terminates TLS for
+# bedirhandemirel.beyondkaira.com and proxies to this app on PRIVATE
+# 127.0.0.1:3200 (see deploy/nginx/bedirhandemirel.beyondkaira.com.conf).
+#
+# WHY -H 127.0.0.1: nginx runs on the HOST and reaches loopback directly, so
+# :3200 is unreachable from the internet by construction — no public bind, no
+# firewall band-aid. (The retired Caddy-era topology needed -H 0.0.0.0 because
+# the shared Caddy ran in a container and could only reach the host's public IP.)
+#
+# NO EnvironmentFile: this site has no env vars, no database, no secrets. The
+# public URL is hardcoded in lib/site.ts and baked into .next at build time.
+#
+# CRITICAL — node lives under nvm (/home/aytek/.local/bin/node), NOT on systemd's
+# default PATH. The `next` shim is `#!/usr/bin/env node`, so the Environment=PATH
+# line below is required or the unit fails with "env: node: No such file...".
+#
+# Install (👤 owner, sudo — full runbook in deploy/INSTALL.md):
+#   sudo cp deploy/bedirhan-portfolio-nginx.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now bedirhan-portfolio-nginx
+#   curl -fsSI http://127.0.0.1:3200/ | head -1        # expect HTTP/1.1 200 OK
+#   curl -fsSI https://bedirhandemirel.beyondkaira.com/ | head -1   # via nginx
+
+[Unit]
+Description=Bedirhan Demirel portfolio (next start :3200, private loopback, behind host nginx)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=aytek
+WorkingDirectory=/home/aytek/repo/depricated/bedo
+# nvm node is not on the systemd default PATH; prepend the user's bin dir so the
+# `#!/usr/bin/env node` shebang in node_modules/.bin/next resolves.
+Environment=PATH=/home/aytek/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# -H 127.0.0.1: bind PRIVATE loopback only. nginx on the host proxies to it;
+# the app is not reachable from the internet. This is the security fix.
+ExecStart=/home/aytek/repo/depricated/bedo/node_modules/.bin/next start -p 3200 -H 127.0.0.1
+Restart=on-failure
+RestartSec=5
+# Hardening. ProtectHome=read-only (not =true) because WorkingDirectory + node
+# live under /home; ReadWritePaths re-grants write for the Next data cache
+# (.next/cache). If `next start` ever fails to write its cache, relax this.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=true
+ReadWritePaths=/home/aytek/repo/depricated/bedo
+
+[Install]
+WantedBy=multi-user.target

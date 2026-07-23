@@ -6,8 +6,8 @@ The personal portfolio site of graphic designer **Bedirhan Demirel**: a dark-fir
 > **[`docs/ADDING-PROJECTS.md`](docs/ADDING-PROJECTS.md)** — a step-by-step guide, in Turkish and
 > English, written for someone who has never programmed.
 >
-> **Publishing a change?** See **[`docs/DEPLOYING.md`](docs/DEPLOYING.md)** — Bedirhan can publish
-> straight from github.com in a browser, with no server access at all.
+> **Publishing a change?** See **[`docs/DEPLOYING.md`](docs/DEPLOYING.md)** — content is edited on
+> github.com in a browser; the operator publishes it with one script on the server.
 
 ---
 
@@ -31,7 +31,7 @@ npm run start:prod   # serve the build on port 3200 — this is what the live se
 npm run typecheck    # check the TypeScript without building
 ```
 
-`npm run start:prod` runs `next start -p 3200 -H 0.0.0.0`, matching the production setup described in [Deployment](#deployment) below.
+`npm run start:prod` runs `next start -p 3200 -H 127.0.0.1`, matching the production setup described in [Deployment](#deployment) below — the app listens on the private loopback only; nginx on the host terminates TLS in front of it.
 
 ## Project structure
 
@@ -64,13 +64,12 @@ npm run typecheck    # check the TypeScript without building
 │   └── utils.ts             Small helpers
 ├── public/                  portrait.png (About photo) + og.png (link-preview card)
 ├── scripts/
-│   ├── serve.sh             Starts the built site on :3200 (also the @reboot entry)
-│   ├── auto-deploy.sh       Pulls from GitHub and republishes — the auto-deploy poller
+│   ├── deployment.sh        Build → restart → health-gated deploy (with .next rollback)
 │   └── generate-placeholders.mjs   Demo artwork generator
-├── deploy/                  Production install runbook (deploy/INSTALL.md)
+├── deploy/                  Production install runbook (INSTALL.md), systemd unit, nginx conf
 └── docs/
     ├── ADDING-PROJECTS.md   ★ The non-developer guide to managing projects (TR + EN)
-    ├── DEPLOYING.md         ★ How Bedirhan publishes from a browser; operator cron setup
+    ├── DEPLOYING.md         ★ How content is edited on GitHub and published by the operator
     └── DESIGN.md            The design system: colors, type, spacing, motion rules
 ```
 
@@ -158,11 +157,11 @@ sentence, the nav labels, the process steps, the services list, the placeholder 
 
 ## Deployment
 
-The live site runs on a Linux server as a **systemd service** (`deploy/bedirhan-portfolio.service`) that executes the production build via `next start -p 3200 -H 0.0.0.0` — the same thing as `npm run start:prod`. A shared **Caddy** reverse proxy in front of it handles HTTPS and serves the site at **https://bedirhandemirel.beyondkaira.com** (the site's proxy block is committed at `deploy/Caddyfile.bedirhan.snippet`).
+The live site runs on a Linux server as a **systemd service** (`deploy/bedirhan-portfolio-nginx.service`) that executes the production build via `next start -p 3200 -H 127.0.0.1` — the same thing as `npm run start:prod`. **nginx on the host** terminates TLS and reverse-proxies to that private loopback port, serving the site at **https://bedirhandemirel.beyondkaira.com** (the site's server block is committed at `deploy/nginx/bedirhandemirel.beyondkaira.com.conf`). Because the app binds `127.0.0.1` only, port 3200 is unreachable from the internet by construction — no firewall rule needed.
 
-The short version of a deploy: pull the latest code on the server, `npm install`, stop the service, `npm run build`, start the service again.
+The short version of a deploy: `scripts/deployment.sh` — it builds inside a stop window, restarts the unit, health-checks the public URL against a real body marker, and rolls back to the previous build if anything fails.
 
-For the full step-by-step runbook — server setup, the systemd unit, the Caddy config, firewalling, and the update procedure — see **[`deploy/INSTALL.md`](deploy/INSTALL.md)**.
+For the full step-by-step runbook — the systemd unit, the nginx config, TLS, and the update procedure — see **[`deploy/INSTALL.md`](deploy/INSTALL.md)**.
 
 ## Housekeeping
 

@@ -3,15 +3,14 @@
 # deployment.sh — on-box build -> restart -> health deploy for the Bedirhan
 # portfolio in the nginx + private-loopback model.
 #
-# WHAT THIS IS (and what it replaces)
-# -----------------------------------
-# scripts/auto-deploy.sh is the Caddy-era cron poller: it watches origin/main
-# and republishes on the 0.0.0.0:3200 nohup/systemd process behind the shared
-# containerised Caddy. THIS script is the migrated-topology deploy: the app runs
-# under deploy/bedirhan-portfolio.nginx.service bound to PRIVATE 127.0.0.1:3200,
+# WHAT THIS IS
+# ------------
+# The deploy script for the production topology: the app runs under
+# deploy/bedirhan-portfolio-nginx.service bound to PRIVATE 127.0.0.1:3200,
 # fronted by nginx on the host. It builds the checkout, restarts the unit, and
 # GATES on a real health signal fetched from the PUBLIC url — rolling the build
-# back if that signal never appears.
+# back if that signal never appears. (The Caddy-era cron poller
+# scripts/auto-deploy.sh and its serve.sh launcher are retired and deleted.)
 #
 # SELF-CONTAINED. No bin/repo, no repo_cli, no blueprint health-check.sh. The
 # health gate is this file's own bounded curl loop (below), and it asserts a
@@ -43,8 +42,8 @@
 #                 failure at 5 or 6 rolls back to the old .next
 #
 # CONFIG (environment; all have safe defaults, none are secret):
-#   DEPLOY_PULL         "1" to git fetch + hard-reset to origin/<branch> first
-#                       (mirrors auto-deploy.sh). Default: build the tree as-is.
+#   DEPLOY_PULL         "1" to git fetch + hard-reset to origin/<branch> first.
+#                       Default: build the tree as-is.
 #   DEPLOY_BRANCH       branch to pull when DEPLOY_PULL=1. Default: main
 #   STOP_CMD            command that stops the app before the build.
 #                       Default: sudo systemctl stop bedirhan-portfolio-nginx
@@ -59,8 +58,8 @@
 #   INSTALL_DEPS        auto|always|never — npm ci policy. Default: auto
 #                       (ci only when node_modules is missing or the lockfile moved)
 #
-# REHEARSAL WITHOUT nginx (prove the app side before the :443 cutover): point the
-# gate at the loopback the unit binds —
+# REHEARSAL WITHOUT nginx (prove the app side in isolation): point the gate at
+# the loopback the unit binds —
 #   HEALTH_URL=http://127.0.0.1:3200/ HEALTH_EXPECT='Bedirhan Demirel' \
 #     scripts/deployment.sh
 #
@@ -70,7 +69,7 @@
 set -euo pipefail
 
 # Resolve the repo root from this script's location, so it works from any cwd
-# and from any checkout path (the live tree is /home/aytek/repo/bedo).
+# and from any checkout path (the live tree is /home/aytek/repo/depricated/bedo).
 ROOT="$(cd -P "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
@@ -194,7 +193,7 @@ if [ "$CHECK_ONLY" -eq 1 ]; then
     info "OK: $HEALTH_URL -> 200 and body contains '$HEALTH_EXPECT'"
   else
     info "NOTE: $HEALTH_URL -> ${code} (marker present: $(printf '%s' "$body" | grep -qF -- "$HEALTH_EXPECT" && echo yes || echo no))"
-    info "  (fine before the nginx cutover — the public url may still be on Caddy, or DNS not yet pointed)"
+    info "  (investigate before deploying — nginx, the unit, or DNS may be unhealthy)"
   fi
   printf '\ndeployment --check: preflight passed. NOTHING was changed.\n'
   exit 0

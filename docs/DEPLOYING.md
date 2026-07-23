@@ -8,11 +8,11 @@
 
 <a id="türkçe"></a>
 
-# 🇹🇷 Türkçe — sunucuya hiç girmeden yayınlamak
+# 🇹🇷 Türkçe — sunucuya hiç girmeden içerik hazırlamak
 
-**Kısa cevap: evet.** Sunucuya bağlanmanıza, terminal kullanmanıza veya şifre girmenize gerek
-yok. Tarayıcınızdan **github.com** üzerinde çalışırsınız; sunucu değişikliği kendisi fark eder ve
-siteyi birkaç dakika içinde günceller.
+Sunucuya bağlanmanıza, terminal kullanmanıza veya şifre girmenize gerek yok.
+Tarayıcınızdan **github.com** üzerinde çalışırsınız; değişiklikleriniz depoya kaydedilir ve
+sunucu yöneticisi (operatör) tek bir komutla siteyi günceller.
 
 Deponuz: **https://github.com/aytekXR/bedirhandemirel**
 
@@ -22,17 +22,18 @@ Deponuz: **https://github.com/aytekXR/bedirhandemirel**
 ## Nasıl çalışır
 
 ```
-Siz GitHub'da klasör eklersiniz  →  Sunucu 5 dakikada bir kontrol eder
-                                 →  Değişiklik görürse siteyi yeniden derler
-                                 →  Site güncellenir (~1-2 dakika)
+Siz GitHub'da klasör eklersiniz  →  Değişiklik depoya kaydedilir
+                                 →  Operatör sunucuda yayınlama komutunu çalıştırır
+                                 →  Site güncellenir (~1-2 dakika derleme)
 ```
 
-Toplam süre: **en fazla 5-7 dakika.**
+Yani: değişikliğinizi yaptıktan sonra operatöre haber verin; site otomatik olarak
+kendi kendine güncellenmez.
 
 ## Yeni proje ekleme (adım adım, sadece tarayıcı)
 
 Önce projenizi nasıl hazırlayacağınızı okuyun: **[`ADDING-PROJECTS.md`](ADDING-PROJECTS.md)**.
-Burada sadece **yayınlama** kısmı var.
+Burada sadece **depoya yükleme** kısmı var.
 
 1. **https://github.com/aytekXR/bedirhandemirel** adresine gidin ve GitHub hesabınızla giriş yapın.
 2. `content` → `projects` klasörüne tıklayın. Mevcut projeleri burada görürsünüz.
@@ -41,8 +42,8 @@ Burada sadece **yayınlama** kısmı var.
    `gallery/` olan klasör) sürükleyip bu sayfaya bırakın. GitHub klasörü olduğu gibi yükler.
 5. Sayfanın altındaki kutuya ne yaptığınızı kısaca yazın (örn. `yeni proje: kahve ambalajı`).
 6. Yeşil **`Commit changes`** düğmesine basın.
-7. **Bitti.** Yaklaşık 5 dakika sonra https://bedirhandemirel.beyondkaira.com adresini açıp
-   yenileyin — projeniz orada olacak.
+7. **Operatöre haber verin** — yayınlama komutunu çalıştırdığında projeniz
+   https://bedirhandemirel.beyondkaira.com adresinde görünecek.
 
 ## Yazı düzeltme (tarayıcıdan)
 
@@ -65,22 +66,23 @@ Aynı isimli yeni dosyayı yükleyin (örn. yeni bir `cover.jpg`). GitHub eskisi
 
 ## ❗ Bir hata yaparsanız ne olur?
 
-**Site çökmez.** Yükleme sonrası sunucu siteyi yeniden derler; `project.json` bozuksa **derleme
-başarısız olur ve sunucu eski, çalışan siteyi yayında tutmaya devam eder.** Yani kırık bir JSON
-siteyi asla karartmaz — sadece yeni projeniz görünmez.
+**Site çökmez.** Yayınlama komutu siteyi yeniden derler; `project.json` bozuksa **derleme
+başarısız olur ve eski, çalışan site yayında kalır.** Yani kırık bir JSON siteyi asla
+karartmaz — sadece yeni projeniz görünmez.
 
-Değişikliğiniz 10 dakika sonra hâlâ sitede görünmüyorsa, büyük ihtimalle `project.json` bozuktur.
-Dosyayı https://jsonlint.com adresine yapıştırıp kontrol edin, düzeltin ve tekrar commit edin.
+Değişikliğiniz yayınlandıktan sonra sitede görünmüyorsa, büyük ihtimalle `project.json`
+bozuktur. Dosyayı https://jsonlint.com adresine yapıştırıp kontrol edin, düzeltin, tekrar
+commit edin ve operatöre haber verin.
 
 ---
 
 <a id="english"></a>
 
-# 🇬🇧 English — publishing without touching the server
+# 🇬🇧 English — preparing content without touching the server
 
-**Short answer: yes.** You never log into the server, never open a terminal, never type a
-password. You work on **github.com** in your browser; the server notices your change by itself
-and republishes the site within a few minutes.
+You never log into the server, never open a terminal, never type a password. You work on
+**github.com** in your browser; your changes land in the repository, and the operator publishes
+them with a single command on the server.
 
 Your repository: **https://github.com/aytekXR/bedirhandemirel**
 
@@ -90,17 +92,18 @@ Your repository: **https://github.com/aytekXR/bedirhandemirel**
 ## How it works
 
 ```
-You add a folder on GitHub  →  The server checks every 5 minutes
-                            →  It sees the change and rebuilds the site
-                            →  The site updates (~1-2 minutes)
+You add a folder on GitHub  →  The change is saved in the repository
+                            →  The operator runs the deploy command on the server
+                            →  The site updates (~1-2 minutes of build time)
 ```
 
-Total: **5–7 minutes at most.**
+So: after making your change, let the operator know — the site does not republish itself
+automatically.
 
 ## Adding a project (browser only)
 
 First read how to prepare the project itself: **[`ADDING-PROJECTS.md`](ADDING-PROJECTS.md)**.
-This section is only about **publishing** it.
+This section is only about **getting it into the repository**.
 
 1. Go to **https://github.com/aytekXR/bedirhandemirel** and sign in.
 2. Click into `content` → `projects`.
@@ -109,7 +112,8 @@ This section is only about **publishing** it.
    onto the page. GitHub uploads the whole folder as-is.
 5. Write a short note at the bottom of the page (e.g. `new project: coffee packaging`).
 6. Press the green **`Commit changes`**.
-7. **Done.** Wait ~5 minutes, then open https://bedirhandemirel.beyondkaira.com and refresh.
+7. **Tell the operator** — once they run the deploy command, your project appears at
+   https://bedirhandemirel.beyondkaira.com.
 
 ## Editing text (browser only)
 
@@ -131,96 +135,61 @@ Upload a new file with the same name (e.g. a new `cover.jpg`). GitHub overwrites
 
 ## ❗ What if you make a mistake?
 
-**The site will not go down.** After each push the server rebuilds; if your `project.json` is
-broken, **the build fails and the server keeps serving the previous, working site.** A broken
-JSON file can never black out the site — your new project simply won't appear.
+**The site will not go down.** The deploy command rebuilds the site; if your `project.json` is
+broken, **the build fails and the previous, working site keeps serving.** A broken JSON file can
+never black out the site — your new project simply won't appear.
 
-If your change still isn't live after 10 minutes, your `project.json` is almost certainly
-malformed. Paste it into https://jsonlint.com, fix what it flags, and commit again.
+If your change isn't live after a deploy, your `project.json` is almost certainly malformed.
+Paste it into https://jsonlint.com, fix what it flags, commit again, and tell the operator.
 
 ---
 
 <a id="operator-setup"></a>
 
-# ⚙️ Operator setup (one time)
+# ⚙️ Operator setup
 
 This is for the person with server access, not for Bedirhan.
 
-## Why cron, not systemd
+## The topology (nginx + systemd)
 
-**This box has no password-less sudo**, so a systemd unit cannot be installed by an agent. It
-doesn't need one: `brier-web` already runs from the user crontab (`@reboot
-/home/aytek/brier-web-start.sh`, whose own comment reads *"no systemd/sudo available on this
-box"*). We follow the same, proven pattern — which means **no sudo is required at all**, and it
-also closes the "site doesn't survive a reboot" gap that the systemd unit was meant to fix.
+The app runs as systemd unit **`bedirhan-portfolio-nginx`** (`next start -p 3200
+-H 127.0.0.1`), fronted by **nginx on the host**, which terminates TLS for
+`bedirhandemirel.beyondkaira.com` and proxies to the private loopback port. Because the app
+binds `127.0.0.1` only, `:3200` is unreachable from the internet by construction. Install
+runbook: **`deploy/INSTALL.md`**. The live checkout is
+**`/home/aytek/repo/depricated/bedo`**.
 
-`deploy/bedirhan-portfolio.service` is left in the repo for a future box that does have root.
+The old cron-based flow (`serve.sh` @reboot launcher + `auto-deploy.sh` 5-minute GitHub
+poller, app on `0.0.0.0`, shared containerised Caddy in front) is **retired and deleted** —
+systemd handles boot and supervision now, and any stale crontab lines pointing at the old
+`/home/aytek/repo/bedo` path are dead and should be removed (`crontab -e`).
 
-## The two pieces
+## Publishing a change
 
-| File | Job |
-|---|---|
-| `scripts/serve.sh` | Starts the built site on `:3200`. Idempotent — does nothing if `:3200` is already taken. |
-| `scripts/auto-deploy.sh` | Asks GitHub whether `main` moved. If not, exits in milliseconds. If it did: pull → `npm ci` → build → restart. |
-
-### Safety properties (they matter — other people's sites live on this host)
-
-- **It never `pkill`s by name.** Six `next-server` processes run on this box (brier and others);
-  `pkill -f next` would take them all down. The script finds the PID listening on `:3200` and
-  **refuses to kill it unless that process's `cwd` is `/home/aytek/repo/bedo`.** If something
-  else owns `:3200` it aborts and logs, rather than shooting a stranger.
-- **It never touches** Caddy, Docker, or any other project's files.
-- **A failed build cannot take the site down.** The previous `.next` is copied aside first and
-  restored if `npm run build` fails; the old build is restarted and served.
-- **`flock`** stops two cron ticks from deploying at once.
-- It **hard-resets** to `origin/main` — the server checkout is a mirror of GitHub, never a place
-  to edit. Don't commit on the server; it will be discarded.
-
-## Install (no sudo)
+One command, on the server:
 
 ```bash
-crontab -e
+cd /home/aytek/repo/depricated/bedo
+DEPLOY_PULL=1 ./scripts/deployment.sh      # pull origin/main, build, restart, health-gate
 ```
 
-Add these two lines (keep the existing brier `@reboot` line):
+(`npm run deploy` is an alias for `scripts/deployment.sh`; add `--check` for a dry run that
+changes nothing.)
 
-```cron
-@reboot /home/aytek/repo/bedo/scripts/serve.sh
-*/5 * * * * /home/aytek/repo/bedo/scripts/auto-deploy.sh
-```
+### Safety properties
 
-- The `@reboot` line makes the site **survive a reboot** — the thing the missing systemd unit
-  was blocking.
-- The `*/5` line is the auto-publish poller. Change `*/5` to `*/2` for faster publishing, or
-  delete it entirely if you'd rather deploy by hand.
+- **Build inside a stop window.** `next build` never runs underneath the live server (that
+  causes chunk-mismatch 500s); the script stops the unit first.
+- **A failed build cannot take the site down.** The previous `.next` is snapshotted to
+  `.next.bak` and restored — and the old build restarted and re-health-checked — if the build,
+  the restart, or the health gate fails.
+- **The health gate is real.** It requires HTTP 200 **and** the body to contain
+  `Bedirhan Demirel` (baked into every page from `lib/site.ts`) — a 200 error page does not
+  pass.
+- **It hard-resets to `origin/main`** when `DEPLOY_PULL=1` — the server checkout is a mirror of
+  GitHub, never a place to edit. Don't commit content on the server; it will be discarded.
 
-Verify:
-
-```bash
-crontab -l                        # both lines present, brier's still there
-tail -f ~/repo/bedo/deploy.log    # deploy history
-```
-
-## Deploying by hand (no cron needed)
-
-If you'd rather not auto-deploy, this is the whole job — pull the repo and republish, on the
-server:
-
-```bash
-cd ~/repo/bedo && ./scripts/auto-deploy.sh --force
-```
-
-It pulls `origin/main`, reinstalls, rebuilds, restarts `:3200`, and waits until the site answers.
-Everything it does is logged to `~/repo/bedo/deploy.log`. `npm run deploy` is an alias for it.
-
-To just (re)start the site without pulling anything:
-
-```bash
-cd ~/repo/bedo && ./scripts/serve.sh
-```
-
-## Still open
-
-`:3200` is reachable from the internet (the app must bind `0.0.0.0`, because the containerized
-Caddy reaches it via the public IP). Firewalling it needs real sudo — see `operator-expected.md`
-§4. This is the only remaining sudo-gated item.
+The default `STOP_CMD`/`START_CMD` use `sudo systemctl stop/start bedirhan-portfolio-nginx`,
+so run the script as the owner (or grant a scoped sudoers rule for those two unit actions).
+Every knob (health URL, timeouts, branch, npm-ci policy) is documented in the header of
+`scripts/deployment.sh`.

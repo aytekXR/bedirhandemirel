@@ -2,37 +2,44 @@ import { NextResponse, type NextRequest } from "next/server";
 import { DEFAULT_LANG } from "@/lib/i18n";
 
 /**
- * Language routing.
+ * Language routing — rewrite-free stopgap (2026-07-23).
  *
- * Every page is rendered by app/[lang]/..., but English must live at the bare
- * URLs ("/", "/work/atlas-coffee") — both because they are the URLs already
- * published and because "/" should not redirect. So:
+ * The original design served English at the bare URLs by REWRITING "/" ->
+ * "/en" (URL unchanged) and redirecting "/en" -> "/". Under `next start`
+ * 16.2.10 that rewrite is not applied internally: it is executed as a
+ * self-proxy HTTP request (journal: "Failed to proxy https://localhost:3200/
+ * ..."), which (a) re-enters this proxy and meets the opposite redirect —
+ * an infinite 308 loop — and (b) behind nginx inherits
+ * X-Forwarded-Proto=https, so the self-proxy speaks TLS to the plain-HTTP
+ * port and every English page 500s (EPROTO). English was unreachable.
  *
- *   /             -> rewritten (URL unchanged) to /en
- *   /work/x       -> rewritten (URL unchanged) to /en/work/x
- *   /tr, /tr/...  -> passed through untouched
- *   /en, /en/...  -> redirected to the bare URL, so each page has ONE address
+ * Until the bare-URL design is restored properly, use no rewrites at all:
  *
- * The matcher below keeps this off /_next, /content (the project-image route),
- * and anything with a file extension (icon.svg, robots.txt, sitemap.xml).
+ *   /en, /en/...  -> passed through (canonical for now)
+ *   /tr, /tr/...  -> passed through
+ *   /, /work/x    -> 307 to /en, /en/work/x
  *
- * (This is Next 16's "proxy" file convention — the renamed middleware.)
+ * 307 (not 308) on purpose: nothing may cache the bare->/en redirect
+ * permanently, so the original scheme can come back without stale-redirect
+ * loops in returning browsers.
+ *
+ * Matcher unchanged: off /_next, /content, and anything with a file extension.
  */
 export default function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // /en/foo is a duplicate of /foo — send crawlers and humans to the canonical one.
-  if (pathname === `/${DEFAULT_LANG}` || pathname.startsWith(`/${DEFAULT_LANG}/`)) {
-    const url = request.nextUrl.clone();
-    url.pathname = pathname.slice(`/${DEFAULT_LANG}`.length) || "/";
-    return NextResponse.redirect(url, 308);
+  if (
+    pathname === `/${DEFAULT_LANG}` ||
+    pathname.startsWith(`/${DEFAULT_LANG}/`) ||
+    pathname === "/tr" ||
+    pathname.startsWith("/tr/")
+  ) {
+    return NextResponse.next();
   }
-
-  if (pathname === "/tr" || pathname.startsWith("/tr/")) return NextResponse.next();
 
   const url = request.nextUrl.clone();
   url.pathname = `/${DEFAULT_LANG}${pathname === "/" ? "" : pathname}`;
-  return NextResponse.rewrite(url);
+  return NextResponse.redirect(url, 307);
 }
 
 export const config = {

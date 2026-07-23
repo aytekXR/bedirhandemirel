@@ -326,19 +326,14 @@ Durdurmak için terminalde `Ctrl + C`.
 
 ### Yayına alma (canlı site)
 
-Canlı site, önceden **derlenmiş** (build edilmiş) bir kopyayı sunar; bu yüzden yeni içeriğin görünmesi için sunucuda yeniden derleme + yeniden başlatma gerekir. Sunucudaki adımlar (`deploy/INSTALL.md`, bölüm 7 ile birebir aynıdır):
+Canlı site, önceden **derlenmiş** (build edilmiş) bir kopyayı sunar; bu yüzden yeni içeriğin görünmesi için sunucuda yeniden derleme + yeniden başlatma gerekir. Sunucudaki adımlar (`deploy/INSTALL.md`, bölüm 5 ile birebir aynıdır):
 
 ```bash
-cd /home/aytek/repo/bedo
-git pull
-sudo systemctl stop bedirhan-portfolio
-npm ci                # sadece package-lock.json değiştiyse gerekir
-npm run build
-sudo systemctl start bedirhan-portfolio
-curl -fsSI https://bedirhandemirel.beyondkaira.com/ | head -1    # HTTP/2 200 bekleniyor
+cd /home/aytek/repo/depricated/bedo
+DEPLOY_PULL=1 ./scripts/deployment.sh    # çek + derle + yeniden başlat + sağlık kontrolü
 ```
 
-Önemli: **çalışan site dururken `npm run build` çalıştırmayın.** Önce servisi durdurun (yukarıdaki sırayla), sonra derleyin, sonra başlatın. Yaklaşık 1 dakika kesinti olur. Ayrıntılar için `deploy/INSTALL.md`.
+Önemli: **çalışan site dururken elle `npm run build` çalıştırmayın.** Yukarıdaki `deployment.sh` betiği servisi kendisi durdurur, derler, yeniden başlatır ve site sağlıklı dönmezse eski derlemeye geri döner. Yaklaşık 1 dakika kesinti olur. Ayrıntılar için `deploy/INSTALL.md`.
 
 ## 11. Sorun giderme tablosu
 
@@ -653,19 +648,14 @@ Press `Ctrl + C` in the terminal to stop.
 
 ### Publishing (the live site)
 
-The live site serves a pre-**built** copy, so new content only appears after a rebuild + restart on the server. The steps on the server (identical to `deploy/INSTALL.md`, section 7):
+The live site serves a pre-**built** copy, so new content only appears after a rebuild + restart on the server. The steps on the server (identical to `deploy/INSTALL.md`, section 5):
 
 ```bash
-cd /home/aytek/repo/bedo
-git pull
-sudo systemctl stop bedirhan-portfolio
-npm ci                # only needed when package-lock.json changed
-npm run build
-sudo systemctl start bedirhan-portfolio
-curl -fsSI https://bedirhandemirel.beyondkaira.com/ | head -1    # expect HTTP/2 200
+cd /home/aytek/repo/depricated/bedo
+DEPLOY_PULL=1 ./scripts/deployment.sh    # pull + build + restart + health gate
 ```
 
-Important: **never run `npm run build` while the live site is serving.** Stop the service first (order above), then build, then start. Expect ~1 minute of downtime. Full details in `deploy/INSTALL.md`.
+Important: **never run `npm run build` by hand while the live site is serving.** The `deployment.sh` script above stops the service itself, builds, restarts, and rolls back to the previous build if the site doesn't come back healthy. Expect ~1 minute of downtime. Full details in `deploy/INSTALL.md`.
 
 ## 11. Troubleshooting table
 
